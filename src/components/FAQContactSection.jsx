@@ -70,22 +70,26 @@ const FAQContactSection = memo(function FAQContactSection() {
   const handleSubmit = (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
+    const recipientNumber = '6289607045476';
     const websiteType = formData.get('websiteType') || 'Belum ditentukan / tidak diperlukan';
     const message = [
       'Halo, saya ingin konsultasi layanan digital.',
       '',
-      `Nama: ${formData.get('name')}`,
-      `Layanan: ${formData.get('serviceType')}`,
-      `Jenis bisnis: ${formData.get('businessType')}`,
-      `Jenis website: ${websiteType}`,
-      `Perkiraan anggaran jasa: ${formData.get('budget')}`,
+      `Nama: ${String(formData.get('name') || '').trim()}`,
+      `Layanan: ${String(formData.get('serviceType') || '').trim()}`,
+      `Jenis bisnis: ${String(formData.get('businessType') || '').trim()}`,
+      `Jenis website: ${String(websiteType).trim()}`,
+      `Perkiraan anggaran jasa: ${String(formData.get('budget') || '').trim()}`,
       '',
       'Mohon informasi langkah selanjutnya. Terima kasih.',
     ].join('\n');
-    const nextWhatsappUrl = `https://wa.me/6289607045476?text=${encodeURIComponent(message)}`;
+    const nextWhatsappUrl = `https://wa.me/${recipientNumber}?text=${encodeURIComponent(message)}`;
     setWhatsappUrl(nextWhatsappUrl);
     setSubmitted(true);
-    window.open(nextWhatsappUrl, '_blank', 'noopener,noreferrer');
+    const whatsappWindow = window.open(nextWhatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!whatsappWindow) {
+      window.location.assign(nextWhatsappUrl);
+    }
   };
 
   return (

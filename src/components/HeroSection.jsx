@@ -3,41 +3,11 @@ import { Gsap, useGsapReducedMotion, useGsapScroll, useGsapTransform } from '../
 import { Terminal, Code2, Database, Cpu, ArrowUpRight } from 'lucide-react';
 import { exponentialEaseOut } from '../utils/easing';
 
-// Shared Intl formatter — created once, reused on every tick
-const jakartaFormatter = new Intl.DateTimeFormat('id-ID', {
-  timeZone: 'Asia/Jakarta',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hour12: true,
-});
-
-// === LOCATION & TIME BADGE ===
-// Uses direct DOM update via ref to avoid React re-renders every second
-const LocationTimeBadge = () => {
-  const timeRef = useRef(null);
-
-  useEffect(() => {
-    const update = () => {
-      if (timeRef.current) {
-        timeRef.current.textContent = jakartaFormatter.format(new Date());
-      }
-    };
-    update();
-    const timer = setInterval(update, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
+// === LOCATION BADGE ===
+const LocationBadge = () => {
   return (
-    <div className="flex items-center justify-center gap-3 sm:gap-5 font-mono text-xs uppercase tracking-[0.15em] text-black/50">
-      <div className="flex items-center gap-2">
-        <span className="font-bold text-black/70">Domisili Semarang</span>
-      </div>
-      <div className="w-[1px] h-3 bg-black/15" />
-      <div className="flex items-center gap-1.5 tabular-nums">
-        <span className="text-black/40 hidden sm:inline">LOKAL:</span>
-        <span ref={timeRef} className="font-bold text-black/70" />
-      </div>
+    <div className="flex items-center justify-center font-mono text-xs uppercase tracking-[0.15em] text-black/50">
+      <span className="font-bold text-black/70">Domisili Semarang</span>
     </div>
   );
 };
@@ -218,7 +188,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           transition={{ delay: 0.55, duration: 0.8 }}
           className="mb-3 md:mb-4"
         >
-          <LocationTimeBadge />
+          <LocationBadge />
         </Gsap.div>
 
         {/* 2. Massive Clear Typography */}
@@ -261,7 +231,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
             Website profesional, <span className="bg-cyan-400/30 px-2 rounded-md ring-1 ring-cyan-500/20">iklan lebih terarah</span>.
           </h2>
           <p className="font-sans text-sm md:text-base text-black/60 max-w-xl leading-7 mt-2 px-6">
-            Saya membantu bisnis membuat website dan mengelola Meta Ads sesuai tujuan, kebutuhan, dan anggaran Anda.
+            Saya biasa membantu digitalisasi bisnis agar bisa meraup lebih banyak penjualan lewat website dan juga iklan di Facebook dan Instagram.
           </p>
           <p className="font-mono text-[10px] md:text-xs uppercase tracking-[0.14em] text-black/40 mt-1">
             Oleh Muhammad Habiburrahman Al-Arif

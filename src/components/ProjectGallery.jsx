@@ -381,6 +381,39 @@ export default function ProjectGallery({ onOpenProject }) {
               </div>
             </Gsap.div>
           ))}
+          <Gsap.div
+            className="project-card shrink-0 w-[80vw] snap-center overflow-hidden rounded-lg border border-cyan-400/30 bg-cyan-400/10"
+            style={{ aspectRatio: '3/4' }}
+          >
+            <div className="h-full flex flex-col justify-between p-6">
+              <div>
+                <span className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-cyan-300">
+                  Belum menemukan yang cocok?
+                </span>
+                <h3 className="mt-5 text-3xl font-black uppercase leading-[1.05] text-white">
+                  Kami Bisa Membuatkan Preview Desain Gratis
+                </h3>
+                <p className="mt-4 text-sm leading-6 text-white/65">
+                  Isi formulir dulu dengan kebutuhan website yang Anda bayangkan. Setelah itu, saya akan bantu membuatkan preview desain web yang sesuai secara gratis.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = document.getElementById('consultation-form');
+                  if (window.lenisInstance && typeof window.lenisInstance.scrollTo === 'function') {
+                    window.lenisInstance.scrollTo(target, { offset: -24, duration: 1.2 });
+                  } else {
+                    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
+                className="w-full min-h-14 flex items-center justify-between gap-4 bg-cyan-400 px-5 text-black font-mono text-[10px] font-bold uppercase tracking-[0.14em]"
+              >
+                Isi Formulir Sekarang
+                <ArrowUpRight size={18} />
+              </button>
+            </div>
+          </Gsap.div>
           <div className="shrink-0 w-2" />
         </div>
       </section>
@@ -511,6 +544,39 @@ export default function ProjectGallery({ onOpenProject }) {
               </Gsap.div>
             </Gsap.div>
           ))}
+
+          <Gsap.div
+            className="project-card relative h-[70vh] w-[45vw] shrink-0 overflow-hidden rounded-[4px] border border-cyan-400/30 bg-cyan-400/[0.08]"
+          >
+            <div className="h-full flex flex-col justify-between p-10 lg:p-14">
+              <div>
+                <span className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-300">
+                  Belum menemukan yang cocok?
+                </span>
+                <h3 className="mt-7 max-w-[600px] text-4xl lg:text-5xl font-black uppercase leading-[1.05] text-white">
+                  Kami Bisa Membuatkan Preview Desain Gratis
+                </h3>
+                <p className="mt-6 max-w-[520px] text-base lg:text-lg leading-8 text-white/65">
+                  Jika project yang Anda butuhkan belum ada di daftar, isi formulir dulu dengan gambaran website yang Anda inginkan. Setelah itu, saya akan bantu membuatkan preview desain web secara gratis.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const target = document.getElementById('consultation-form');
+                  if (window.lenisInstance && typeof window.lenisInstance.scrollTo === 'function') {
+                    window.lenisInstance.scrollTo(target, { offset: -24, duration: 1.2 });
+                  } else {
+                    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
+                className="w-full min-h-16 flex items-center justify-between gap-4 bg-cyan-400 px-6 text-black font-mono text-xs font-bold uppercase tracking-[0.16em] hover:bg-white transition-colors"
+              >
+                Isi Formulir Sekarang
+                <ArrowUpRight size={20} />
+              </button>
+            </div>
+          </Gsap.div>
 
           <div className="shrink-0 w-[10vw]"></div>
         </Gsap.div>

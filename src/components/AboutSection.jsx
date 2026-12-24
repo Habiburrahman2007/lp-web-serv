@@ -64,8 +64,8 @@ const AboutSection = memo(function AboutSection() {
 
                 {/* Name plate at bottom */}
                 <div className="absolute bottom-0 left-0 right-0 px-5 pt-10 pb-4 bg-gradient-to-t from-black/65 via-black/30 to-transparent z-20">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50 mb-0.5">Nama</p>
-                  <p className="text-white font-bold text-[15px] tracking-wide leading-snug">Muhammad Habiburrahman</p>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50 mb-0.5">Status</p>
+                  <p className="text-white font-bold text-[15px] tracking-wide leading-snug">Mahasiswa Ilmu Komputer</p>
                 </div>
 
                 {/* Corner brackets */}
@@ -131,10 +131,10 @@ const AboutSection = memo(function AboutSection() {
               className="space-y-4 text-[14px] min-[400px]:text-[15.5px] font-light text-black/60 leading-[1.8] max-w-full md:max-w-[580px] overflow-hidden break-words"
             >
               <p>
-                Saya <strong className="text-black font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Saya membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan menghubungi Anda.
+                Nama lengkap saya adalah <strong className="text-black font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Saya terbiasa membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan mengetahui informasi yange mereka butuhkan hingga akhirnya closing.
               </p>
               <p>
-                Saya juga melayani pengelolaan Meta Ads, mulai dari perencanaan audiens dan anggaran hingga pemantauan kampanye. Setiap rekomendasi disesuaikan dengan tujuan dan kebutuhan bisnis Anda—tanpa janji hasil instan.
+                Saya juga melayani pengelolaan iklan di Meta Ads yang berjalan di Facebook dan Instagram, mulai dari perencanaan audiens dan anggaran hingga pemantauan kampanye. Setiap strategi iklan disesuaikan dengan tujuan dan kebutuhan bisnis Anda—tanpa janji hasil instan.
               </p>
             </Gsap.div>
 
