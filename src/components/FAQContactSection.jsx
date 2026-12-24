@@ -75,11 +75,11 @@ const FAQContactSection = memo(function FAQContactSection() {
     const message = [
       'Halo, saya ingin konsultasi layanan digital.',
       '',
-      `Nama: ${String(formData.get('name') || '').trim()}`,
-      `Layanan: ${String(formData.get('serviceType') || '').trim()}`,
-      `Jenis bisnis: ${String(formData.get('businessType') || '').trim()}`,
-      `Jenis website: ${String(websiteType).trim()}`,
-      `Perkiraan anggaran jasa: ${String(formData.get('budget') || '').trim()}`,
+      `*Nama:* ${String(formData.get('name') || '').trim()}`,
+      `*Layanan:* ${String(formData.get('serviceType') || '').trim()}`,
+      `*Jenis bisnis:* ${String(formData.get('businessType') || '').trim()}`,
+      `*Jenis website:* ${String(websiteType).trim()}`,
+      `*Perkiraan anggaran jasa:* ${String(formData.get('budget') || '').trim()}`,
       '',
       'Mohon informasi langkah selanjutnya. Terima kasih.',
     ].join('\n');
