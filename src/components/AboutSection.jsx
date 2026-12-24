@@ -6,7 +6,7 @@ import { Gsap } from '../utils/gsapAnimate';
    ───────────────────────────────────────── */
 const AboutSection = memo(function AboutSection() {
   return (
-    <section id="about-section" className="py-20 md:py-28 w-full relative bg-[#FAF9F6] overflow-hidden">
+    <section id="about-section" className="py-20 md:py-28 w-full relative bg-[#0A0A0A] text-white overflow-hidden">
 
       {/* Ambient background glows */}
       <div className="absolute inset-0 pointer-events-none select-none">
@@ -25,10 +25,10 @@ const AboutSection = memo(function AboutSection() {
           className="flex items-center gap-3 mb-16 md:mb-20"
         >
           <span className="w-[6px] h-[6px] rounded-full bg-cyan-500 shrink-0" />
-          <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-black/32">
+          <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">
             04 — Siapa Aku?
           </span>
-          <div className="flex-1 h-px bg-black/[0.07]" />
+          <div className="flex-1 h-px bg-white/[0.12]" />
         </Gsap.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] gap-10 lg:gap-20 xl:gap-28 items-start">
@@ -47,7 +47,7 @@ const AboutSection = memo(function AboutSection() {
             <div className="relative">
               <div className="absolute -top-2 -left-2 w-full h-full border border-cyan-400/20 rounded-[4px] pointer-events-none" />
 
-              <div className="relative aspect-[4/5] w-full rounded-[4px] overflow-hidden border border-black/[0.07] bg-black/[0.04] group">
+              <div className="relative aspect-[4/5] w-full rounded-[4px] overflow-hidden border border-white/[0.12] bg-white/[0.03] group">
                 {/* Hover desaturation overlay */}
                 <div className="absolute inset-0 bg-black/[0.12] group-hover:bg-transparent transition-colors duration-700 z-10 mix-blend-multiply pointer-events-none" />
 
@@ -92,12 +92,12 @@ const AboutSection = memo(function AboutSection() {
               className="mb-8 md:mb-10 overflow-hidden w-full"
             >
               {/* Main title */}
-              <h2 className="font-display font-bold tracking-[-0.025em] leading-[1.08] text-black w-full text-balance">
+              <h2 className="font-display font-bold tracking-[-0.025em] leading-[1.08] text-white w-full text-balance">
                 <span className="block text-2xl min-[400px]:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
                   Website untuk Bisnis
                 </span>
 
-                <span className="block text-sm min-[350px]:text-base min-[400px]:text-lg md:text-2xl lg:text-3xl font-medium tracking-[-0.01em] text-black/55 mt-2">
+                <span className="block text-sm min-[350px]:text-base min-[400px]:text-lg md:text-2xl lg:text-3xl font-medium tracking-[-0.01em] text-white/55 mt-2">
                   yang Siap Tampil Profesional
                 </span>
               </h2>
@@ -112,7 +112,7 @@ const AboutSection = memo(function AboutSection() {
               className="flex items-center gap-3 mb-8 md:mb-9"
             >
 
-              <span className="font-mono text-[9px] min-[400px]:text-[10px] md:text-[10.5px] uppercase tracking-[0.2em] text-black/35">
+              <span className="font-mono text-[9px] min-[400px]:text-[10px] md:text-[10.5px] uppercase tracking-[0.2em] text-cyan-400/75">
                 PEMBUATAN WEBSITE PROFESIONAL
               </span>
             </Gsap.div>
@@ -123,10 +123,10 @@ const AboutSection = memo(function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.14, duration: 0.75, ease: 'easeOut' }}
-              className="space-y-4 text-[14px] min-[400px]:text-[15.5px] font-light text-black/60 leading-[1.8] max-w-full md:max-w-[580px] overflow-hidden break-words"
+              className="space-y-4 text-[14px] min-[400px]:text-[15.5px] font-light text-white/65 leading-[1.8] max-w-full md:max-w-[580px] overflow-hidden break-words"
             >
               <p>
-                Nama lengkapku adalah <strong className="text-black font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Aku terbiasa membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan mengetahui informasi yang mereka butuhkan hingga akhirnya closing.
+                Nama lengkapku adalah <strong className="text-white font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Aku terbiasa membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan mengetahui informasi yang mereka butuhkan hingga akhirnya closing.
               </p>
             </Gsap.div>
 
