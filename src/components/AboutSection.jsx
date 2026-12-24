@@ -91,11 +91,6 @@ const AboutSection = memo(function AboutSection() {
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="mb-8 md:mb-10 overflow-hidden w-full"
             >
-              {/* Eyebrow */}
-              <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-black/30 mb-5">
-                Domisili Semarang
-              </p>
-
               {/* Main title */}
               <h2 className="font-display font-bold tracking-[-0.025em] leading-[1.08] text-black w-full text-balance">
                 <span className="block text-2xl min-[400px]:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">

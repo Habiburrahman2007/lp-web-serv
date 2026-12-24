@@ -3,15 +3,6 @@ import { Gsap, useGsapReducedMotion, useGsapScroll, useGsapTransform } from '../
 import { Terminal, Code2, Database, Cpu, ArrowUpRight } from 'lucide-react';
 import { exponentialEaseOut } from '../utils/easing';
 
-// === LOCATION BADGE ===
-const LocationBadge = () => {
-  return (
-    <div className="flex items-center justify-center font-mono text-xs uppercase tracking-[0.15em] text-black/50">
-      <span className="font-bold text-black/70">Domisili Semarang</span>
-    </div>
-  );
-};
-
 // === DECORATIVE ORBITING ELEMENTS (Left & Right) ===
 const OrbitingDecoration = ({ icon: Icon, delay, className, isRevealed, enableAmbientMotion }) => (
   <Gsap.div
@@ -180,16 +171,6 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           }}
           className="w-full flex flex-col items-center"
         >
-
-        {/* Location & Time — visible at top */}
-        <Gsap.div
-          initial={false}
-          animate={isRevealed ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ delay: 0.55, duration: 0.8 }}
-          className="mb-3 md:mb-4"
-        >
-          <LocationBadge />
-        </Gsap.div>
 
         {/* 2. Massive Clear Typography */}
         <div className="flex flex-col items-center justify-center relative w-full mb-4 md:mb-5">

@@ -85,7 +85,7 @@ const Navbar = memo(function Navbar() {
           className={`group pointer-events-auto flex items-center gap-2 px-3 py-2 md:px-5 md:py-2.5 rounded-full backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
         >
 
-          <span className={`text-[9px] md:text-sm font-black tracking-[0.1em] md:tracking-[0.16em] lg:tracking-[0.2em] uppercase whitespace-nowrap transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
+          <span className={`text-[10px] md:text-sm font-black tracking-[0.1em] md:tracking-[0.16em] lg:tracking-[0.2em] uppercase whitespace-nowrap transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
             Spesialis Website
           </span>
         </div>
