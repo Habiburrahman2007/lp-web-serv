@@ -1,6 +1,6 @@
 export const PROJECT_META = [
   {
-    id: 5,
+    id: 1,
     slug: "homestay-in-jogja",
     title: "Homestay in Jogja",
     category: "Situs Perhotelan",
@@ -8,7 +8,7 @@ export const PROJECT_META = [
     img: "/projects/homestay_in_jogja.webp",
   },
   {
-    id: 6,
+    id: 2,
     slug: "laras-house",
     title: "Laras House",
     category: "Situs Perhotelan",
@@ -16,7 +16,7 @@ export const PROJECT_META = [
     img: "/projects/laras.webp",
   },
   {
-    id: 7,
+    id: 3,
     slug: "elevate-english",
     title: "Elevate English",
     category: "Situs Pendidikan",

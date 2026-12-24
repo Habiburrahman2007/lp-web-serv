@@ -34,6 +34,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
   const reduceMotion = useGsapReducedMotion();
   const [enableParallax, setEnableParallax] = useState(false);
   const [enableAmbientMotion, setEnableAmbientMotion] = useState(false);
+  const soundPlayedRef = useRef(false);
 
   const { scrollYProgress } = useGsapScroll({
     target: containerRef,
@@ -70,6 +71,75 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         parallaxMedia.removeEventListener('change', updateParallax);
       } else {
         parallaxMedia.removeListener(updateParallax);
+      }
+    };
+  }, [reduceMotion]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || reduceMotion) return undefined;
+
+    let audioContext = null;
+    let unlockHandler = null;
+
+    const playSoftRevealSound = () => {
+      if (soundPlayedRef.current) return;
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      try {
+        audioContext ||= new AudioContextClass();
+        if (audioContext.state === 'suspended') {
+          audioContext.resume().catch(() => {});
+          return;
+        }
+
+        const now = audioContext.currentTime;
+        const master = audioContext.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.exponentialRampToValueAtTime(0.018, now + 0.025);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+        master.connect(audioContext.destination);
+
+        [220, 330].forEach((frequency, index) => {
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.setValueAtTime(frequency, now);
+          oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.08, now + 0.3);
+          gain.gain.setValueAtTime(index === 0 ? 0.7 : 0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+          oscillator.connect(gain);
+          gain.connect(master);
+          oscillator.start(now + index * 0.08);
+          oscillator.stop(now + 0.48);
+        });
+
+        soundPlayedRef.current = true;
+        if (unlockHandler) {
+          window.removeEventListener('pointerdown', unlockHandler);
+          window.removeEventListener('keydown', unlockHandler);
+        }
+      } catch (_) {
+        // Audio support is optional; the visual reveal remains unaffected.
+      }
+    };
+
+    unlockHandler = () => playSoftRevealSound();
+    playSoftRevealSound();
+
+    if (!soundPlayedRef.current) {
+      window.addEventListener('pointerdown', unlockHandler, { once: true });
+      window.addEventListener('keydown', unlockHandler, { once: true });
+    }
+
+    return () => {
+      if (unlockHandler) {
+        window.removeEventListener('pointerdown', unlockHandler);
+        window.removeEventListener('keydown', unlockHandler);
+      }
+      if (audioContext && audioContext.state !== 'closed') {
+        audioContext.close().catch(() => {});
       }
     };
   }, [reduceMotion]);
@@ -179,21 +249,21 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           <OrbitingDecoration icon={Terminal} delay={0.45} className="left-6 sm:left-12 lg:left-28 bottom-8 hidden sm:flex" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
 
           <Gsap.h1
-            initial={false}
-            animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-            transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 28, letterSpacing: '0.22em' }}
+            animate={{ opacity: 1, y: 0, letterSpacing: '-0.035em' }}
+            transition={{ duration: 0.95, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88]"
           >
-            JASA WEBSITE
+            DIGITALISASI BISNIS
           </Gsap.h1>
 
           <Gsap.p
-            initial={false}
-            animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-            transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 28, letterSpacing: '0.22em' }}
+            animate={{ opacity: 1, y: 0, letterSpacing: '-0.035em' }}
+            transition={{ duration: 0.95, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88] mt-2 sm:mt-0"
           >
-            UNTUK BISNIS
+            LEWAT WEBSITE
           </Gsap.p>
 
           {/* Right Decoration */}

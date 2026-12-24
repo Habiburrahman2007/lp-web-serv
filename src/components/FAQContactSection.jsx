@@ -49,7 +49,7 @@ const WEBSITE_TYPES = [
   'Website Toko Online',
   'Website Portofolio',
   'Website Reservasi',
-  'Sistem Web Custom',
+  'Sistem Custom',
   'Belum tahu, ingin konsultasi dahulu',
 ];
 
@@ -79,7 +79,7 @@ const FAQContactSection = memo(function FAQContactSection() {
       `*Layanan:* ${String(formData.get('serviceType') || '').trim()}`,
       `*Jenis bisnis:* ${String(formData.get('businessType') || '').trim()}`,
       `*Jenis website:* ${String(websiteType).trim()}`,
-      `*Perkiraan anggaran jasa:* ${String(formData.get('budget') || '').trim()}`,
+      `*Perkiraan Budget:* ${String(formData.get('budget') || '').trim()}`,
       '',
       'Mohon informasi langkah selanjutnya. Terima kasih.',
     ].join('\n');
@@ -269,7 +269,7 @@ const FAQContactSection = memo(function FAQContactSection() {
 
               <div>
                 <label htmlFor="budget" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
-                  Perkiraan Anggaran Jasa
+                  Perkiraan Budget
                 </label>
                 <p className="mb-2.5 text-xs leading-5 text-white/45">
                   Anggaran belanja iklan dibicarakan terpisah.
