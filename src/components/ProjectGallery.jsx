@@ -283,7 +283,7 @@ export default function ProjectGallery({ onOpenProject }) {
           <div className="flex items-center gap-4 mb-10">
             <div className="w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
-              02. Portofolio_Unggulan
+              02. Portofolio Unggulan
             </span>
             <div className="flex-1 h-[1px] bg-white/5" />
           </div>
@@ -293,7 +293,7 @@ export default function ProjectGallery({ onOpenProject }) {
             <span className="text-cyan-400">Unggulan</span>
           </h2>
           <p className="mt-4 text-neutral-400 text-sm leading-6 max-w-sm">
-            Contoh website dan sistem yang pernah saya kerjakan untuk berbagai kebutuhan.
+            Contoh website dan sistem yang pernah aku kerjakan untuk berbagai kebutuhan.
           </p>
         </div>
 
@@ -400,7 +400,7 @@ export default function ProjectGallery({ onOpenProject }) {
       >
         <div className="w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
         <span className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-white/40">
-          02. Portofolio_Unggulan
+          02. Portofolio Unggulan
         </span>
         <div className="flex-1 h-[1px] bg-white/5" />
       </Gsap.div>
@@ -423,7 +423,7 @@ export default function ProjectGallery({ onOpenProject }) {
               <span className="text-cyan-400">Unggulan</span>
             </h2>
             <p className="mt-8 text-neutral-300 max-w-md text-lg leading-7">
-              Contoh website dan sistem yang pernah saya kerjakan untuk berbagai kebutuhan.
+              Contoh website dan sistem yang pernah aku kerjakan untuk berbagai kebutuhan.
             </p>
             <ArrowUpRight className="text-cyan-400 w-24 h-24 mt-8" />
           </Gsap.div>

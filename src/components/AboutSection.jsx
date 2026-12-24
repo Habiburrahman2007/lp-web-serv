@@ -26,7 +26,7 @@ const AboutSection = memo(function AboutSection() {
         >
           <span className="w-[6px] h-[6px] rounded-full bg-cyan-500 shrink-0" />
           <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-black/32">
-            01 — Siapa Saya?
+            04 — Siapa Aku?
           </span>
           <div className="flex-1 h-px bg-black/[0.07]" />
         </Gsap.div>
@@ -126,7 +126,7 @@ const AboutSection = memo(function AboutSection() {
               className="space-y-4 text-[14px] min-[400px]:text-[15.5px] font-light text-black/60 leading-[1.8] max-w-full md:max-w-[580px] overflow-hidden break-words"
             >
               <p>
-                Nama lengkap saya adalah <strong className="text-black font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Saya terbiasa membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan mengetahui informasi yange mereka butuhkan hingga akhirnya closing.
+                Nama lengkapku adalah <strong className="text-black font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Aku terbiasa membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan mengetahui informasi yang mereka butuhkan hingga akhirnya closing.
               </p>
             </Gsap.div>
 

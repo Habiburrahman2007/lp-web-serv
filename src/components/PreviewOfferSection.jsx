@@ -34,7 +34,7 @@ const PreviewOfferSection = memo(function PreviewOfferSection() {
               Preview Desain Gratis
             </h2>
             <p className="mt-3 max-w-2xl text-sm md:text-base leading-6 md:leading-7 font-medium text-black/70">
-              Ceritakan kebutuhan bisnis Anda. Saya akan buatkan gambaran desain website secara gratis sebelum Anda memutuskan untuk melanjutkan.
+              Ceritakan kebutuhan bisnismu. Aku akan buatkan gambaran desain website secara gratis sebelum kamu memutuskan untuk melanjutkan.
             </p>
           </div>
 

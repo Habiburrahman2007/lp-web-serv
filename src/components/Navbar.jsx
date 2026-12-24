@@ -5,9 +5,9 @@ import Magnetic from './Magnetic';
 import { exponentialEaseOut } from '../utils/easing';
 
 const NAV_ITEMS = [
-  { label: 'Tentang', sectionId: 'about-section' },
   { label: 'Proyek', sectionId: 'project-section' },
   { label: 'Preview', sectionId: 'preview-offer' },
+  { label: 'Tentang', sectionId: 'about-section' },
   { label: 'Benefit', sectionId: 'preview-benefits' },
   { label: 'FAQ', sectionId: 'faq-section' },
 ];

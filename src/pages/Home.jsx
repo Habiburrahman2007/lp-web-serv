@@ -54,7 +54,6 @@ export default function Home() {
       <Navbar />
       <HeroSection isRevealed={true} />
       <Suspense fallback={null}><MarqueeBanner /></Suspense>
-      <Suspense fallback={null}><AboutSection /></Suspense>
 
       <div id="project-section" ref={galleryRef} className="bg-neutral-900">
         <Suspense fallback={<div className="h-screen bg-neutral-900" />}>
@@ -63,6 +62,7 @@ export default function Home() {
       </div>
 
       <Suspense fallback={null}><PreviewOfferSection /></Suspense>
+      <Suspense fallback={null}><AboutSection /></Suspense>
       <Suspense fallback={null}><PreviewBenefitsSection /></Suspense>
       <Suspense fallback={null}><FAQContactSection /></Suspense>
       <Suspense fallback={null}><Footer /></Suspense>

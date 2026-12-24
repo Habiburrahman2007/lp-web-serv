@@ -5,7 +5,7 @@ import { Gsap, GsapPresence } from '../utils/gsapAnimate';
 const FAQS = [
   {
     question: 'Berapa biaya jasa pembuatan website?',
-    answer: 'Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan.',
+    answer: 'Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di 1,2 jutaan aja',
   },
   {
     question: 'Berapa lama proses pembuatan website?',
@@ -13,15 +13,15 @@ const FAQS = [
   },
   {
     question: 'Apakah website bisa disesuaikan dengan kebutuhan bisnis?',
-    answer: 'Tentu. Desain dan fitur dapat disesuaikan dengan identitas brand serta kebutuhan bisnis Anda.',
+    answer: 'Tentu. Desain dan fitur dapat disesuaikan dengan identitas brand serta kebutuhan bisnismu.',
   },
   {
     question: 'Apakah website mendapatkan garansi dan maintenance?',
     answer: 'Ya, tersedia garansi dan dukungan maintenance setelah website selesai dikerjakan. Ruang lingkup, durasi, dan ketentuannya akan dijelaskan sebelum pengerjaan dimulai.',
   },
   {
-    question: 'Bagaimana cara mulai menggunakan jasa saya?',
-    answer: 'Pilih layanan yang dibutuhkan dan isi formulir konsultasi. Rangkuman kebutuhan Anda akan disiapkan untuk dikirim melalui WhatsApp. Setelah itu, kita bahas kebutuhan, rekomendasi, cakupan pekerjaan, dan penawaran.',
+    question: 'Bagaimana cara mulai menggunakan jasaku?',
+    answer: 'Pilih jenis website yang dibutuhkan dan isi formulir konsultasi. Rangkuman kebutuhanmu akan disiapkan untuk dikirim melalui WhatsApp. Setelah itu, kita bahas kebutuhan, rekomendasi, cakupan pekerjaan, dan penawaran.',
   },
 ];
 
@@ -57,12 +57,11 @@ const FAQContactSection = memo(function FAQContactSection() {
     const formData = new FormData(event.currentTarget);
     const recipientNumber = '6289607045476';
     const message = [
-      'Halo, saya ingin konsultasi layanan digital.',
+      'Halo, aku ingin konsultasi layanan digital.',
       '',
       `*Nama:* ${String(formData.get('name') || '').trim()}`,
       `*Jenis bisnis:* ${String(formData.get('businessType') || '').trim()}`,
       `*Jenis website:* ${String(formData.get('websiteType') || '').trim()}`,
-      `*Nomor WhatsApp:* ${String(formData.get('whatsappNumber') || '').trim()}`,
       '',
       'Mohon informasi langkah selanjutnya. Terima kasih.',
     ].join('\n');
@@ -85,7 +84,7 @@ const FAQContactSection = memo(function FAQContactSection() {
         <div className="flex items-center gap-3 mb-14 md:mb-16">
           <span className="w-[6px] h-[6px] rounded-full bg-cyan-500 shrink-0" />
           <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">
-            04 - FAQ & Konsultasi
+            06 - FAQ & Konsultasi
           </span>
           <div className="flex-1 h-px bg-white/[0.12]" />
         </div>
@@ -156,13 +155,13 @@ const FAQContactSection = memo(function FAQContactSection() {
           >
             <div className="mb-7">
               <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-600 mb-3">
-                05 - Konsultasi
+                07 - Konsultasi
               </p>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-white">
-                Rencanakan Kebutuhan Digital untuk bisnis Anda
+                Rencanakan Kebutuhan Digital untuk bisnismu
               </h2>
               <p className="mt-3 text-sm leading-6 text-white/60">
-                Isi detail singkat agar saya dapat memahami kebutuhan bisnis Anda.
+                Isi detail singkat agar aku dapat memahami kebutuhan bisnismu.
               </p>
             </div>
 
@@ -176,7 +175,7 @@ const FAQContactSection = memo(function FAQContactSection() {
                   name="name"
                   type="text"
                   required
-                  placeholder="Masukkan nama Anda"
+                  placeholder="Masukkan nama kamu"
                   className="w-full h-12 md:h-14 border border-white/[0.16] bg-neutral-900 px-4 text-sm text-white placeholder:text-white/35 outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
                 />
               </div>
@@ -221,21 +220,6 @@ const FAQContactSection = memo(function FAQContactSection() {
                   </select>
                   <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/55" />
                 </div>
-              </div>
-
-              <div>
-                <label htmlFor="whatsapp-number" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
-                  Nomor WhatsApp
-                </label>
-                <input
-                  id="whatsapp-number"
-                  name="whatsappNumber"
-                  type="tel"
-                  inputMode="tel"
-                  required
-                  placeholder="Contoh: 0812 3456 7890"
-                  className="w-full h-12 md:h-14 border border-white/[0.16] bg-neutral-900 px-4 text-sm text-white placeholder:text-white/35 outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
-                />
               </div>
 
               {submitted && (

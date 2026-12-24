@@ -34,7 +34,6 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
   const reduceMotion = useGsapReducedMotion();
   const [enableParallax, setEnableParallax] = useState(false);
   const [enableAmbientMotion, setEnableAmbientMotion] = useState(false);
-  const soundPlayedRef = useRef(false);
 
   const { scrollYProgress } = useGsapScroll({
     target: containerRef,
@@ -71,75 +70,6 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         parallaxMedia.removeEventListener('change', updateParallax);
       } else {
         parallaxMedia.removeListener(updateParallax);
-      }
-    };
-  }, [reduceMotion]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || reduceMotion) return undefined;
-
-    let audioContext = null;
-    let unlockHandler = null;
-
-    const playSoftRevealSound = () => {
-      if (soundPlayedRef.current) return;
-
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      try {
-        audioContext ||= new AudioContextClass();
-        if (audioContext.state === 'suspended') {
-          audioContext.resume().catch(() => {});
-          return;
-        }
-
-        const now = audioContext.currentTime;
-        const master = audioContext.createGain();
-        master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(0.018, now + 0.025);
-        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-        master.connect(audioContext.destination);
-
-        [220, 330].forEach((frequency, index) => {
-          const oscillator = audioContext.createOscillator();
-          const gain = audioContext.createGain();
-          oscillator.type = 'sine';
-          oscillator.frequency.setValueAtTime(frequency, now);
-          oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.08, now + 0.3);
-          gain.gain.setValueAtTime(index === 0 ? 0.7 : 0.35, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
-          oscillator.connect(gain);
-          gain.connect(master);
-          oscillator.start(now + index * 0.08);
-          oscillator.stop(now + 0.48);
-        });
-
-        soundPlayedRef.current = true;
-        if (unlockHandler) {
-          window.removeEventListener('pointerdown', unlockHandler);
-          window.removeEventListener('keydown', unlockHandler);
-        }
-      } catch (_) {
-        // Audio support is optional; the visual reveal remains unaffected.
-      }
-    };
-
-    unlockHandler = () => playSoftRevealSound();
-    playSoftRevealSound();
-
-    if (!soundPlayedRef.current) {
-      window.addEventListener('pointerdown', unlockHandler, { once: true });
-      window.addEventListener('keydown', unlockHandler, { once: true });
-    }
-
-    return () => {
-      if (unlockHandler) {
-        window.removeEventListener('pointerdown', unlockHandler);
-        window.removeEventListener('keydown', unlockHandler);
-      }
-      if (audioContext && audioContext.state !== 'closed') {
-        audioContext.close().catch(() => {});
       }
     };
   }, [reduceMotion]);
@@ -272,12 +202,6 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
 
         {/* 4. CTA Buttons */}
         <div className="hero-cta-enter flex flex-wrap items-center justify-center gap-4 mt-5">
-          <button
-            onClick={() => document.getElementById('project-section')?.scrollIntoView({ behavior: 'smooth' })}
-            className="group flex items-center gap-2 bg-black text-white px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-cyan-400 hover:text-black transition-all duration-300 cursor-pointer"
-          >
-            Lihat Hasil Proyek <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </button>
           <button
             onClick={() => {
               const target = document.getElementById('consultation-form');
