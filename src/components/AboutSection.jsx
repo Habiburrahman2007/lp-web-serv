@@ -113,7 +113,7 @@ const AboutSection = memo(function AboutSection() {
             >
 
               <span className="font-mono text-[9px] min-[400px]:text-[10px] md:text-[10.5px] uppercase tracking-[0.2em] text-black/35">
-                PEMBUATAN WEBSITE · PENGELOLAAN META ADS
+                PEMBUATAN WEBSITE PROFESIONAL
               </span>
             </Gsap.div>
 
@@ -127,9 +127,6 @@ const AboutSection = memo(function AboutSection() {
             >
               <p>
                 Nama lengkap saya adalah <strong className="text-black font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Saya terbiasa membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan mengetahui informasi yange mereka butuhkan hingga akhirnya closing.
-              </p>
-              <p>
-                Saya juga melayani pengelolaan iklan di Meta Ads yang berjalan di Facebook dan Instagram, mulai dari perencanaan audiens dan anggaran hingga pemantauan kampanye. Setiap strategi iklan disesuaikan dengan tujuan dan kebutuhan bisnis Anda—tanpa janji hasil instan.
               </p>
             </Gsap.div>
 

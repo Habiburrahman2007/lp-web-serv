@@ -10,7 +10,6 @@ const MarqueeBanner = lazy(() => import('../components/MarqueeBanner'));
 const AboutSection = lazy(() => import('../components/AboutSection'));
 const ProjectGallery = lazy(() => import('../components/ProjectGallery'));
 const NoiseOverlay = lazy(() => import('../components/NoiseOverlay'));
-const ProfessionalExperience = lazy(() => import('../components/ProfessionalExperience'));
 const FAQContactSection = lazy(() => import('../components/FAQContactSection'));
 const Footer = lazy(() => import('../components/Footer'));
 const PreviewOfferSection = lazy(() => import('../components/PreviewOfferSection'));
@@ -65,7 +64,6 @@ export default function Home() {
 
       <Suspense fallback={null}><PreviewOfferSection /></Suspense>
       <Suspense fallback={null}><PreviewBenefitsSection /></Suspense>
-      <Suspense fallback={null}><ProfessionalExperience /></Suspense>
       <Suspense fallback={null}><FAQContactSection /></Suspense>
       <Suspense fallback={null}><Footer /></Suspense>
     </div>

@@ -4,12 +4,12 @@ import { Gsap, GsapPresence } from '../utils/gsapAnimate';
 
 const FAQS = [
   {
-    question: 'Berapa biaya jasa website atau pengelolaan Meta Ads?',
-    answer: 'Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Biaya pengelolaan Meta Ads dibahas berdasarkan cakupan kampanye. Anggaran belanja iklan dibicarakan terpisah.',
+    question: 'Berapa biaya jasa pembuatan website?',
+    answer: 'Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan.',
   },
   {
     question: 'Berapa lama proses pembuatan website?',
-    answer: 'Proses pengerjaan website membutuhkan waktu sekitar 7–14 hari kerja, tergantung kompleksitas dan kelengkapan materi yang diberikan. Jadwal mulai iklan menyesuaikan kesiapan materi dan akun iklan.',
+    answer: 'Proses pengerjaan website membutuhkan waktu sekitar 7–14 hari kerja, tergantung kompleksitas dan kelengkapan materi yang diberikan.',
   },
   {
     question: 'Apakah website bisa disesuaikan dengan kebutuhan bisnis?',
@@ -85,7 +85,7 @@ const FAQContactSection = memo(function FAQContactSection() {
         <div className="flex items-center gap-3 mb-14 md:mb-16">
           <span className="w-[6px] h-[6px] rounded-full bg-cyan-500 shrink-0" />
           <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">
-            06 - FAQ & Konsultasi
+            04 - FAQ & Konsultasi
           </span>
           <div className="flex-1 h-px bg-white/[0.12]" />
         </div>
@@ -135,7 +135,7 @@ const FAQContactSection = memo(function FAQContactSection() {
                           <p className="pb-6 pr-8 text-sm md:text-[15px] leading-7 text-white/65">
                             {index === 1 ? (
                               <>
-                                Proses pengerjaan website membutuhkan waktu sekitar <strong className="font-semibold text-white">7–14 hari kerja</strong>, tergantung kompleksitas dan kelengkapan materi yang diberikan. Jadwal mulai iklan menyesuaikan kesiapan materi dan akun iklan.
+                                Proses pengerjaan website membutuhkan waktu sekitar <strong className="font-semibold text-white">7–14 hari kerja</strong>, tergantung kompleksitas dan kelengkapan materi yang diberikan.
                               </>
                             ) : faq.answer}
                           </p>
@@ -156,7 +156,7 @@ const FAQContactSection = memo(function FAQContactSection() {
           >
             <div className="mb-7">
               <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-600 mb-3">
-                07 - Konsultasi
+                05 - Konsultasi
               </p>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-white">
                 Rencanakan Kebutuhan Digital untuk bisnis Anda

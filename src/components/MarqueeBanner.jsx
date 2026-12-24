@@ -6,7 +6,6 @@ const skills = [
   'Company Profile',
   'Toko Online',
   'Sistem Custom',
-  'Pengelolaan Meta Ads',
 ];
 
 const skillPairs = [
