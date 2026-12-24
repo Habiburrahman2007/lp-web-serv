@@ -256,13 +256,13 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           <p className="font-sans text-sm md:text-base text-black/60 max-w-2xl leading-7 mt-1 px-6">
             Bantu calon pelanggan mengenal bisnis, melihat layanan, dan menghubungi kamu dengan lebih mudah melalui website profesional.
           </p>
-          <div className="mt-3 flex w-full max-w-5xl flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 text-left lg:flex-nowrap">
+          <div className="mt-3 flex w-full max-w-[1400px] flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 text-left lg:flex-nowrap">
             {[
               'Desain responsif untuk HP dan desktop',
               'Tombol WhatsApp langsung ke bisnis kamu',
               'SEO dasar dan struktur website yang rapi',
             ].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 text-sm md:text-base font-medium text-black/75">
+              <div key={item} className="flex items-center gap-2.5 text-sm md:text-base font-medium text-black/75 lg:whitespace-nowrap">
                 <CircleCheck size={17} strokeWidth={2} className="shrink-0 text-emerald-500" />
                 <span>{item}</span>
               </div>

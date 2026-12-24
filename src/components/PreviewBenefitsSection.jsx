@@ -1,28 +1,28 @@
 import { memo } from 'react';
-import { MessageCircle, Palette, ShieldCheck, Zap } from 'lucide-react';
+import { Smartphone, MessageCircle, Search, Palette } from 'lucide-react';
 import { Gsap, useGsapInView } from '../utils/gsapAnimate';
 import { useRef, useState, useEffect } from 'react';
 
 const BENEFITS = [
   {
-    title: 'Preview Gratis',
-    desc: 'Lihat gambaran desain awal tanpa biaya dan tanpa harus langsung memutuskan.',
-    icon: Palette,
+    title: 'Responsif di Semua Perangkat',
+    desc: 'Website tampil optimal di smartphone, tablet, maupun desktop sehingga pengunjung nyaman mengakses informasi bisnis.',
+    icon: Smartphone,
   },
   {
-    title: 'Sesuaikan Bisnis',
-    desc: 'Desain disusun berdasarkan identitas, layanan, dan kebutuhan calon pelanggan Anda.',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'Respons Cepat',
-    desc: 'Diskusi langsung untuk menentukan kebutuhan website sebelum pengerjaan dimulai.',
-    icon: Zap,
-  },
-  {
-    title: 'Langsung WhatsApp',
-    desc: 'Ajukan kebutuhan Anda dan lanjutkan komunikasi melalui satu tombol yang mudah.',
+    title: 'Terhubung Langsung ke WhatsApp',
+    desc: 'Permudah calon pelanggan bertanya, meminta penawaran, hingga melakukan pemesanan melalui WhatsApp.',
     icon: MessageCircle,
+  },
+  {
+    title: 'SEO Dasar untuk Google',
+    desc: 'Struktur website dioptimalkan agar lebih mudah dipahami mesin pencari dan memiliki fondasi untuk ditemukan melalui Google.',
+    icon: Search,
+  },
+  {
+    title: 'Desain Profesional & Eksklusif',
+    desc: 'Tampilan website disesuaikan dengan karakter bisnis agar terlihat lebih terpercaya dan memiliki identitas visual yang kuat.',
+    icon: Palette,
   },
 ];
 
@@ -48,19 +48,18 @@ const PreviewBenefitsSection = memo(function PreviewBenefitsSection() {
   }, [isInView]);
 
   return (
-    <section className="w-full bg-[#FAF9F6] text-black overflow-hidden py-16 md:py-24">
+    <section className="w-full bg-[#0A0A0A] text-white overflow-hidden py-16 md:py-24">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12">
         <Gsap.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex justify-center items-center gap-4 mb-12 md:mb-16"
+          className="flex items-center gap-4 mb-10 md:mb-12"
         >
-          <div className="w-8 h-[2px] bg-black" />
-          <span className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.18em] md:tracking-[0.26em]">
-            03. Preview_Benefits
+          <span className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.18em] md:tracking-[0.26em] text-cyan-400">
+            03. 4 Benefit yang Direkomendasikan
           </span>
-          <div className="w-8 h-[2px] bg-black" />
+          <div className="h-px flex-1 bg-white/10" />
         </Gsap.div>
 
         <Gsap.div
@@ -69,7 +68,7 @@ const PreviewBenefitsSection = memo(function PreviewBenefitsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l-2 border-t-2 border-black"
+          className="divide-y divide-white/10 border-t border-white/10"
         >
           {BENEFITS.map((benefit, index) => {
             const Icon = benefit.icon;
@@ -77,20 +76,16 @@ const PreviewBenefitsSection = memo(function PreviewBenefitsSection() {
             return (
               <div
                 key={benefit.title}
-                className={`group/cell relative min-h-[220px] md:min-h-[280px] border-r-2 border-b-2 border-black p-5 md:p-7 flex flex-col justify-between overflow-hidden transition-colors duration-500 hover:bg-[#0A0A0A] ${isActive ? '!bg-[#0A0A0A]' : ''}`}
+                className={`group/cell relative grid grid-cols-[44px_1fr] md:grid-cols-[64px_1fr] gap-4 md:gap-6 py-7 md:py-8 transition-colors duration-500 ${isActive ? 'bg-white/[0.025]' : ''}`}
               >
-                <div className="flex justify-between items-start relative z-10">
-                  <span className={`font-mono text-xs md:text-sm font-bold tracking-[0.16em] group-hover/cell:text-cyan-400 transition-colors ${isActive ? '!text-cyan-400' : ''}`}>
-                    0{index + 1}
-                  </span>
-                  <Icon className={`w-6 h-6 md:w-8 md:h-8 group-hover/cell:text-cyan-400 transition-colors ${isActive ? '!text-cyan-400' : ''}`} strokeWidth={2} />
-                </div>
+                <span className="sr-only">0{index + 1}</span>
+                <Icon className="w-6 h-6 md:w-8 md:h-8 text-white mt-1" strokeWidth={1.8} />
 
-                <div className="relative z-10 mt-auto">
-                  <h3 className={`text-xl md:text-2xl font-black uppercase tracking-tight leading-[1.05] group-hover/cell:text-cyan-400 transition-colors ${isActive ? '!text-cyan-400' : ''}`}>
-                    {benefit.title}
+                <div className="relative z-10">
+                  <h3 className="text-[17px] md:text-xl font-bold tracking-tight leading-[1.15] text-white">
+                    {index + 1}. {benefit.title}
                   </h3>
-                  <p className={`mt-3 border-l-2 border-black pl-3 text-xs md:text-sm leading-5 md:leading-6 text-black/70 group-hover/cell:border-cyan-400 group-hover/cell:text-white/80 transition-colors ${isActive ? '!border-cyan-400 !text-white/80' : ''}`}>
+                  <p className="mt-2 text-sm md:text-base leading-6 md:leading-7 text-white/75">
                     {benefit.desc}
                   </p>
                 </div>

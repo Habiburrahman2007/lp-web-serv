@@ -49,19 +49,19 @@ const MarqueeBanner = memo(function MarqueeBanner() {
             ))}
             </div>
           ))}
-          <span className="text-sm sm:text-base font-black uppercase tracking-[0.16em]">
-            {skills[4]}
-          </span>
         </div>
 
-        <div className="hidden md:flex md:flex-wrap md:justify-between md:items-center md:gap-8">
+        <div className="hidden md:grid md:grid-cols-4 md:items-center">
           {skills.map((skill, index) => (
             <span
               key={skill}
-              className="flex items-center gap-8"
+              className="relative flex items-center justify-center"
             >
               {index > 0 && (
-                <span aria-hidden="true" className="text-lg font-black text-black/35">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 text-lg font-black text-black/35"
+                >
                   |
                 </span>
               )}
