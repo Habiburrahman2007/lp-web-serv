@@ -65,15 +65,6 @@ export default function ProjectCaseLayout({
             ))}
           </Gsap.h1>
 
-          <Gsap.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="text-base md:text-lg leading-7 md:leading-8 text-black/60 max-w-2xl mx-auto"
-          >
-            {project.tagline}
-          </Gsap.p>
-
           <Gsap.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -124,50 +115,86 @@ export default function ProjectCaseLayout({
         )}
 
         <section className="max-w-5xl mx-auto px-4 sm:px-6 md:px-10 pb-16 md:pb-24">
-
-          {/* Custom Section Block */}
           {preFeatureSection}
 
-          {/* Main Grid: Features and Impact side-by-side on desktop */}
-          <div className="grid md:grid-cols-2 gap-12 lg:gap-20 mt-16 border-t border-black/10 pt-16">
+          <div className="grid md:grid-cols-2 gap-10 lg:gap-16 border-t border-black/10 pt-16">
+            {project.needs && (
+              <div>
+                <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-5 flex items-center gap-3">
+                  <span className="w-6 h-[1px] bg-black/20" /> Kebutuhan
+                </h2>
+                <p className="text-base leading-7 text-black/75">{project.needs}</p>
+              </div>
+            )}
 
-            {/* ── Left Column: Features ──── */}
-            <div className="space-y-16">
-              {project.features && project.features.length > 0 && (
-                <div>
-                  <h2 className="text-xs font-mono font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] text-black/40 mb-6 flex items-center gap-3">
-                    <span className="w-6 h-[1px] bg-black/20" /> Fitur Utama
-                  </h2>
-                  <ul className="space-y-4 text-base leading-relaxed text-black/80">
-                    {project.features.map((feature, idx) => (
-                      <li key={idx} className="flex gap-4">
-                        <span className="mt-1.5 shrink-0 block w-1.5 h-1.5 bg-cyan-500 rounded-full" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+            {project.solution && (
+              <div>
+                <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-5 flex items-center gap-3">
+                  <span className="w-6 h-[1px] bg-black/20" /> Solusi
+                </h2>
+                <p className="text-base leading-7 text-black/75">{project.solution}</p>
+              </div>
+            )}
+          </div>
 
-            {/* ── Right Column: Impact ──── */}
-            <div className="space-y-16">
-              {project.impact && project.impact.length > 0 && (
-                <div>
-                  <h2 className="text-xs font-mono font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] text-black/40 mb-6 flex items-center gap-3">
-                    <span className="w-6 h-[1px] bg-black/20" /> Hasil & Dampak
-                  </h2>
-                  <ul className="space-y-4 text-base leading-relaxed text-black/80">
-                    {project.impact.map((impact, idx) => (
-                      <li key={idx} className="flex gap-4">
-                        <span className="mt-1.5 shrink-0 block w-1.5 h-1.5 bg-cyan-500 rounded-full" />
-                        <span>{impact}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+          {project.features?.length > 0 && (
+            <div className="mt-16 border-t border-black/10 pt-16">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-6 flex items-center gap-3">
+                <span className="w-6 h-[1px] bg-black/20" /> Fitur
+              </h2>
+              <div className="grid sm:grid-cols-2 gap-x-10 gap-y-4">
+                {project.features.map((feature) => (
+                  <div key={feature} className="flex gap-4 border-b border-black/[0.07] pb-4">
+                    <span className="mt-1.5 shrink-0 block w-1.5 h-1.5 bg-cyan-500 rounded-full" />
+                    <span className="text-base leading-relaxed text-black/80">{feature}</span>
+                  </div>
+                ))}
+              </div>
             </div>
+          )}
+
+          {(project.preview || project.links?.live) && (
+            <div className="mt-16 border-t border-black/10 pt-16">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-5 flex items-center gap-3">
+                <span className="w-6 h-[1px] bg-black/20" /> Preview
+              </h2>
+              {project.preview && <p className="text-base leading-7 text-black/75">{project.preview}</p>}
+            </div>
+          )}
+
+          {project.links?.live && (
+            <div className="mt-16 border-t border-black/10 pt-16">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-5 flex items-center gap-3">
+                <span className="w-6 h-[1px] bg-black/20" /> Aksi
+              </h2>
+              <a href={project.links.live} target="_blank" rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-black text-white px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-cyan-400 hover:text-black transition-colors">
+                <Globe size={16} /> Lihat Website
+              </a>
+            </div>
+          )}
+
+          <div className="mt-16 border-t border-black/10 pt-16">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-6 flex items-center gap-3">
+              <span className="w-6 h-[1px] bg-black/20" /> Social Proof
+            </h2>
+            {project.socialProof?.length > 0 ? (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {project.socialProof.map((proof, index) => (
+                  <figure key={proof.src} className="overflow-hidden rounded-lg border border-black/10 bg-white p-2">
+                    <img src={proof.src} alt={proof.alt || `Screenshot percakapan klien ${index + 1}`} loading="lazy" className="w-full h-auto rounded" />
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[1, 2, 3].map((item) => (
+                  <div key={item} className="aspect-[4/3] rounded-lg border border-dashed border-black/15 bg-black/[0.025] flex items-center justify-center text-xs font-mono uppercase tracking-[0.14em] text-black/35">
+                    Screenshot Chat {item}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       </div>

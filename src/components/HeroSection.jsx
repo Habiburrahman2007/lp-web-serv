@@ -1,6 +1,6 @@
 import { memo, useRef, useState, useEffect } from 'react';
 import { Gsap, useGsapReducedMotion, useGsapScroll, useGsapTransform } from '../utils/gsapAnimate';
-import { Terminal, Code2, Database, Cpu, ArrowUpRight } from 'lucide-react';
+import { Terminal, Code2, Database, Cpu, ArrowUpRight, CircleCheck } from 'lucide-react';
 import { exponentialEaseOut } from '../utils/easing';
 
 // === DECORATIVE ORBITING ELEMENTS (Left & Right) ===
@@ -235,11 +235,11 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           <OrbitingDecoration icon={Code2} delay={0.15} className="left-0 sm:left-2 lg:left-16 top-2" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
           <OrbitingDecoration icon={Terminal} delay={0.45} className="left-6 sm:left-12 lg:left-28 bottom-8 hidden sm:flex" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
 
-          <h1 className="hero-headline-enter text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88]">
+          <h1 className="hero-headline-enter text-[clamp(2rem,9vw,7.5rem)] lg:text-[clamp(4.25rem,7vw,7.5rem)] font-black uppercase tracking-tight text-black leading-[0.88]">
             DIGITALISASI BISNIS
           </h1>
 
-          <p className="hero-subheadline-enter text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88] mt-2 sm:mt-0">
+          <p className="hero-subheadline-enter text-[clamp(2rem,9vw,7.5rem)] lg:text-[clamp(4.25rem,7vw,7.5rem)] font-black uppercase tracking-tight text-black leading-[0.88] mt-2 sm:mt-0">
             LEWAT WEBSITE
           </p>
 
@@ -250,15 +250,24 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
 
         {/* 3. Service proposition */}
         <div className="hero-service-enter flex flex-col items-center gap-2 mt-4 md:mt-2">
-          <h2 className="text-[clamp(1.15rem,4.2vw,2.25rem)] font-bold text-black/80 tracking-tight text-center px-4">
-            Website profesional, <span className="bg-cyan-400/30 px-2 rounded-md ring-1 ring-cyan-500/20">iklan lebih terarah</span>.
+          <h2 className="text-[clamp(1.15rem,3.5vw,2rem)] font-bold text-black tracking-tight text-center px-4">
+            Bisnis Kamu Layak Punya Website yang Profesional.
           </h2>
-          <p className="font-sans text-sm md:text-base text-black/60 max-w-xl leading-7 mt-2 px-6">
-            Saya biasa membantu digitalisasi bisnis agar bisa meraup lebih banyak penjualan lewat website dan juga iklan di Facebook dan Instagram.
+          <p className="font-sans text-sm md:text-base text-black/60 max-w-2xl leading-7 mt-1 px-6">
+            Bantu calon pelanggan mengenal bisnis, melihat layanan, dan menghubungi kamu dengan lebih mudah melalui website profesional.
           </p>
-          <p className="font-mono text-[10px] md:text-xs uppercase tracking-[0.14em] text-black/40 mt-1">
-            Oleh Muhammad Habiburrahman Al-Arif
-          </p>
+          <div className="mt-3 grid w-full max-w-xl gap-2.5 px-6 text-left">
+            {[
+              'Desain responsif untuk HP dan desktop',
+              'Tombol WhatsApp langsung ke bisnis kamu',
+              'SEO dasar dan struktur website yang rapi',
+            ].map((item) => (
+              <div key={item} className="flex items-center gap-2.5 text-sm md:text-base font-medium text-black/75">
+                <CircleCheck size={17} strokeWidth={2} className="shrink-0 text-emerald-500" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* 4. CTA Buttons */}

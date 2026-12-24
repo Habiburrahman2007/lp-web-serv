@@ -25,12 +25,6 @@ const FAQS = [
   },
 ];
 
-const SERVICE_TYPES = [
-  'Pembuatan Website',
-  'Pengelolaan Meta Ads',
-  'Website dan Meta Ads',
-];
-
 const BUSINESS_TYPES = [
   'UMKM / Bisnis Lokal',
   'Perusahaan / Corporate',
@@ -53,33 +47,22 @@ const WEBSITE_TYPES = [
   'Belum tahu, ingin konsultasi dahulu',
 ];
 
-const BUDGETS = [
-  'Di bawah Rp1.200.000',
-  'Rp1.200.000 – Rp2.000.000',
-  'Rp2.000.000 – Rp5.000.000',
-  'Di atas Rp5.000.000',
-  'Belum menentukan anggaran',
-];
-
 const FAQContactSection = memo(function FAQContactSection() {
   const [openFaq, setOpenFaq] = useState(0);
   const [submitted, setSubmitted] = useState(false);
-  const [serviceType, setServiceType] = useState('');
   const [whatsappUrl, setWhatsappUrl] = useState('');
 
   const handleSubmit = (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const recipientNumber = '6289607045476';
-    const websiteType = formData.get('websiteType') || 'Belum ditentukan / tidak diperlukan';
     const message = [
       'Halo, saya ingin konsultasi layanan digital.',
       '',
       `*Nama:* ${String(formData.get('name') || '').trim()}`,
-      `*Layanan:* ${String(formData.get('serviceType') || '').trim()}`,
       `*Jenis bisnis:* ${String(formData.get('businessType') || '').trim()}`,
-      `*Jenis website:* ${String(websiteType).trim()}`,
-      `*Perkiraan Budget:* ${String(formData.get('budget') || '').trim()}`,
+      `*Jenis website:* ${String(formData.get('websiteType') || '').trim()}`,
+      `*Nomor WhatsApp:* ${String(formData.get('whatsappNumber') || '').trim()}`,
       '',
       'Mohon informasi langkah selanjutnya. Terima kasih.',
     ].join('\n');
@@ -185,28 +168,6 @@ const FAQContactSection = memo(function FAQContactSection() {
 
             <form id="consultation-form" onSubmit={handleSubmit} className="scroll-mt-24 space-y-7">
               <div>
-                <label htmlFor="service-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
-                  Layanan yang Dibutuhkan
-                </label>
-                <div className="relative">
-                  <select
-                    id="service-type"
-                    name="serviceType"
-                    required
-                    value={serviceType}
-                    onChange={(event) => setServiceType(event.target.value)}
-                    className="w-full h-12 md:h-14 appearance-none border border-white/[0.16] bg-neutral-900 pl-4 pr-12 text-sm text-white outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
-                  >
-                    <option value="" disabled>Pilih layanan</option>
-                    {SERVICE_TYPES.map((item) => (
-                      <option key={item} value={item}>{item}</option>
-                    ))}
-                  </select>
-                  <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/55" />
-                </div>
-              </div>
-
-              <div>
                 <label htmlFor="consultation-name" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
                   Nama
                 </label>
@@ -241,54 +202,40 @@ const FAQContactSection = memo(function FAQContactSection() {
                 </div>
               </div>
 
-              <fieldset>
-                <legend className="text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-3">
-                  Jenis Website
-                </legend>
-                <p className="mb-3 text-xs leading-5 text-white/45">
-                  Isi jika kebutuhan Anda mencakup pembuatan website.
-                </p>
-                <div className="grid sm:grid-cols-2 gap-2.5">
-                  {WEBSITE_TYPES.map((item) => (
-                    <label
-                      key={item}
-                      className="flex items-center gap-3 min-h-12 border border-white/[0.12] bg-white/[0.04] px-3.5 py-3 text-sm text-white/75 cursor-pointer transition-colors hover:border-cyan-400 has-[:checked]:border-cyan-400 has-[:checked]:bg-cyan-400/10 has-[:checked]:text-white"
-                    >
-                      <input
-                        type="radio"
-                        name="websiteType"
-                        value={item}
-                        required={serviceType === 'Pembuatan Website' || serviceType === 'Website dan Meta Ads'}
-                        className="accent-cyan-500"
-                      />
-                      <span>{item}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
               <div>
-                <label htmlFor="budget" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
-                  Perkiraan Budget
+                <label htmlFor="website-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
+                  Jenis Website
                 </label>
-                <p className="mb-2.5 text-xs leading-5 text-white/45">
-                  Anggaran belanja iklan dibicarakan terpisah.
-                </p>
                 <div className="relative">
                   <select
-                    id="budget"
-                    name="budget"
+                    id="website-type"
+                    name="websiteType"
                     required
                     defaultValue=""
                     className="w-full h-12 md:h-14 appearance-none border border-white/[0.16] bg-neutral-900 pl-4 pr-12 text-sm text-white outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
                   >
-                    <option value="" disabled>Pilih estimasi budget</option>
-                    {BUDGETS.map((item) => (
+                    <option value="" disabled>Pilih jenis website</option>
+                    {WEBSITE_TYPES.map((item) => (
                       <option key={item} value={item}>{item}</option>
                     ))}
                   </select>
                   <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/55" />
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="whatsapp-number" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  id="whatsapp-number"
+                  name="whatsappNumber"
+                  type="tel"
+                  inputMode="tel"
+                  required
+                  placeholder="Contoh: 0812 3456 7890"
+                  className="w-full h-12 md:h-14 border border-white/[0.16] bg-neutral-900 px-4 text-sm text-white placeholder:text-white/35 outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                />
               </div>
 
               {submitted && (
