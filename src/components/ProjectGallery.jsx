@@ -554,10 +554,10 @@ export default function ProjectGallery({ onOpenProject }) {
                   Belum menemukan yang cocok?
                 </span>
                 <h3 className="mt-7 max-w-[600px] text-5xl lg:text-6xl font-black uppercase leading-[1.05] text-white">
-                  Kami Bisa Membuatkan Preview Desain Gratis
+                  Saya Bisa Buatkan Preview Desain Gratis
                 </h3>
                 <p className="mt-6 max-w-[520px] text-base lg:text-lg leading-8 text-white/65">
-                  Jika project yang Anda butuhkan belum ada di daftar, isi formulir dulu dengan gambaran website yang Anda inginkan. Setelah itu, saya akan bantu membuatkan preview desain web secara gratis.
+                  Isi formulir sesuai dengan kebutuhan bisnis Anda. Setelah itu, saya akan bantu buatkan preview desain web secara gratis.
                 </p>
               </div>
               <button
