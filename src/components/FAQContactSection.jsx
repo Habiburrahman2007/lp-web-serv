@@ -83,7 +83,7 @@ const FAQContactSection = memo(function FAQContactSection() {
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12 relative z-10">
         <div className="flex items-center gap-3 mb-14 md:mb-16">
           <span className="w-[6px] h-[6px] rounded-full bg-cyan-500 shrink-0" />
-          <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-white/45">
+          <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-white/75">
             06 - FAQ & Konsultasi
           </span>
           <div className="flex-1 h-px bg-white/[0.12]" />

@@ -282,7 +282,7 @@ export default function ProjectGallery({ onOpenProject }) {
         <div className="px-6 mb-10">
           <div className="flex items-center gap-4 mb-10">
             <div className="w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/75">
               02. Portofolio Unggulan
             </span>
             <div className="flex-1 h-[1px] bg-white/5" />
@@ -399,7 +399,7 @@ export default function ProjectGallery({ onOpenProject }) {
         className="absolute top-16 left-24 right-24 flex items-center gap-4 z-20 pointer-events-none"
       >
         <div className="w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
-        <span className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-white/40">
+        <span className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-white/75">
           02. Portofolio Unggulan
         </span>
         <div className="flex-1 h-[1px] bg-white/5" />
