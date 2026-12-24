@@ -7,6 +7,7 @@ export const project = {
   needs: "Menampilkan homestay di Yogyakarta secara jelas dan membantu calon tamu memahami unit, fasilitas, lokasi, serta suasana akomodasi.",
   solution: "Satu situs informatif yang menonjolkan kenyamanan homestay, fasilitas modern, dan akses praktis ke destinasi populer Yogyakarta.",
   preview: "Halaman website menampilkan identitas homestay, pilihan akomodasi, fasilitas, lokasi, dan informasi yang dibutuhkan calon tamu.",
+  showSocialProof: true,
   year: "2025",
   features: [
     "Tampilan homestay: memperkenalkan unit akomodasi yang tersedia dan suasananya yang nyaman seperti di rumah.",

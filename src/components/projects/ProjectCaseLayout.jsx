@@ -174,28 +174,30 @@ export default function ProjectCaseLayout({
             </div>
           )}
 
-          <div className="mt-16 border-t border-black/10 pt-16">
-            <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-6 flex items-center gap-3">
-              <span className="w-6 h-[1px] bg-black/20" /> Social Proof
-            </h2>
-            {project.socialProof?.length > 0 ? (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {project.socialProof.map((proof, index) => (
-                  <figure key={proof.src} className="overflow-hidden rounded-lg border border-black/10 bg-white p-2">
-                    <img src={proof.src} alt={proof.alt || `Screenshot percakapan klien ${index + 1}`} loading="lazy" className="w-full h-auto rounded" />
-                  </figure>
-                ))}
-              </div>
-            ) : (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {[1, 2, 3].map((item) => (
-                  <div key={item} className="aspect-[4/3] rounded-lg border border-dashed border-black/15 bg-black/[0.025] flex items-center justify-center text-xs font-mono uppercase tracking-[0.14em] text-black/35">
-                    Screenshot Chat {item}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          {project.showSocialProof && (
+            <div className="mt-16 border-t border-black/10 pt-16">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-6 flex items-center gap-3">
+                <span className="w-6 h-[1px] bg-black/20" /> Social Proof
+              </h2>
+              {project.socialProof?.length > 0 ? (
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {project.socialProof.map((proof, index) => (
+                    <figure key={proof.src} className="overflow-hidden rounded-lg border border-black/10 bg-white p-2">
+                      <img src={proof.src} alt={proof.alt || `Screenshot percakapan klien ${index + 1}`} loading="lazy" className="w-full h-auto rounded" />
+                    </figure>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {[1, 2, 3].map((item) => (
+                    <div key={item} className="aspect-[4/3] rounded-lg border border-dashed border-black/15 bg-black/[0.025] flex items-center justify-center text-xs font-mono uppercase tracking-[0.14em] text-black/35">
+                      Screenshot Chat {item}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </section>
       </div>
     </div>
