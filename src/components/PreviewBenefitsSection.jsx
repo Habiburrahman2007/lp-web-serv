@@ -48,20 +48,15 @@ const PreviewBenefitsSection = memo(function PreviewBenefitsSection() {
   }, [isInView]);
 
   return (
-    <section className="w-full bg-[#FAF9F6] text-black overflow-hidden py-16 md:py-24">
+    <section id="preview-benefits" className="w-full bg-[#FAF9F6] text-black overflow-hidden py-16 md:py-24">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12">
-        <Gsap.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex justify-center items-center gap-4 mb-12 md:mb-16"
-        >
+        <div className="flex justify-center items-center gap-4 mb-12 md:mb-16">
           <div className="w-8 h-[2px] bg-black" />
           <span className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.18em] md:tracking-[0.26em]">
             03. Benefitnya_Apa_Aja?
           </span>
           <div className="w-8 h-[2px] bg-black" />
-        </Gsap.div>
+        </div>
 
         <Gsap.div
           ref={gridRef}

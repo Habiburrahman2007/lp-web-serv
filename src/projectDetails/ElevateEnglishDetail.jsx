@@ -6,7 +6,6 @@ export const project = {
   heroImg: "/projects/english.webp",
   needs: "Menjelaskan program kursus bahasa Inggris, metode belajar, pilihan kelas, serta jalur konsultasi bagi pelajar dan profesional.",
   solution: "Situs kursus yang menyajikan program, metode, pengajar, pilihan jadwal, dan konsultasi dalam satu alur yang mudah dipahami.",
-  preview: "Halaman website menampilkan program General English, Conversation, Business English, IELTS/TOEFL, metode belajar, dan FAQ.",
   year: "2026",
   features: [
     "Program pembelajaran: menampilkan pilihan General English, Conversation, Business English, serta persiapan IELTS dan TOEFL.",

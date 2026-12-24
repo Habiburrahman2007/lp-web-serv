@@ -6,7 +6,6 @@ export const project = {
   heroImg: "/projects/laras.webp",
   needs: "Menjelaskan pilihan penginapan, tipe kamar, fasilitas, lokasi, kuliner, dan pengalaman menginap Laras House kepada calon tamu.",
   solution: "Situs terstruktur yang menonjolkan identitas tradisional Jawa sekaligus mempermudah calon tamu membandingkan lima tipe kamar.",
-  preview: "Halaman website menampilkan lima tipe kamar, fasilitas, lokasi, Dapur Laras, dan informasi perjalanan secara terorganisir.",
   year: "2026",
   features: [
     "Presentasi lima tipe kamar: menampilkan pilihan Standard, Superior, Deluxe, Family, dan President Suite beserta karakter serta tarifnya.",

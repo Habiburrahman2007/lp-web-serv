@@ -153,37 +153,22 @@ export default function ProjectCaseLayout({
             </div>
           )}
 
-          {(project.preview || project.links?.live) && (
-            <div className="mt-16 border-t border-black/10 pt-16">
-              <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-5 flex items-center gap-3">
-                <span className="w-6 h-[1px] bg-black/20" /> Preview
-              </h2>
-              {project.preview && <p className="text-base leading-7 text-black/75">{project.preview}</p>}
-            </div>
-          )}
-
-          {project.links?.live && (
-            <div className="mt-16 border-t border-black/10 pt-16">
-              <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-5 flex items-center gap-3">
-                <span className="w-6 h-[1px] bg-black/20" /> Aksi
-              </h2>
-              <a href={project.links.live} target="_blank" rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-black text-white px-5 py-3 text-xs font-bold uppercase tracking-wider hover:bg-cyan-400 hover:text-black transition-colors">
-                <Globe size={16} /> Lihat Website
-              </a>
-            </div>
-          )}
-
           {project.showSocialProof && (
             <div className="mt-16 border-t border-black/10 pt-16">
               <h2 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-black/40 mb-6 flex items-center gap-3">
                 <span className="w-6 h-[1px] bg-black/20" /> Social Proof
               </h2>
               {project.socialProof?.length > 0 ? (
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
                   {project.socialProof.map((proof, index) => (
-                    <figure key={proof.src} className="overflow-hidden rounded-lg border border-black/10 bg-white p-2">
-                      <img src={proof.src} alt={proof.alt || `Screenshot percakapan klien ${index + 1}`} loading="lazy" className="w-full h-auto rounded" />
+                    <figure key={proof.src} className="overflow-hidden rounded-lg border border-black/10 bg-black/[0.03] p-2">
+                      <img
+                        src={proof.src}
+                        alt={proof.alt || `Screenshot percakapan klien ${index + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="block w-full h-auto max-h-[780px] object-contain rounded"
+                      />
                     </figure>
                   ))}
                 </div>

@@ -6,8 +6,21 @@ export const project = {
   heroImg: "/projects/homestay_in_jogja.webp",
   needs: "Menampilkan homestay di Yogyakarta secara jelas dan membantu calon tamu memahami unit, fasilitas, lokasi, serta suasana akomodasi.",
   solution: "Satu situs informatif yang menonjolkan kenyamanan homestay, fasilitas modern, dan akses praktis ke destinasi populer Yogyakarta.",
-  preview: "Halaman website menampilkan identitas homestay, pilihan akomodasi, fasilitas, lokasi, dan informasi yang dibutuhkan calon tamu.",
   showSocialProof: true,
+  socialProof: [
+    {
+      src: "/testimoni/homestay/proposal.webp",
+      alt: "Percakapan klien mengenai proposal dan estimasi biaya website Homestay in Jogja",
+    },
+    {
+      src: "/testimoni/homestay/bahan.webp",
+      alt: "Percakapan klien mengenai kebutuhan bahan dan data untuk pengembangan website",
+    },
+    {
+      src: "/testimoni/homestay/bukti-tf.webp",
+      alt: "Bukti pembayaran klien untuk pengerjaan dan revisi website Homestay in Jogja",
+    },
+  ],
   year: "2025",
   features: [
     "Tampilan homestay: memperkenalkan unit akomodasi yang tersedia dan suasananya yang nyaman seperti di rumah.",

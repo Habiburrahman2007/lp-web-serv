@@ -7,7 +7,8 @@ import { exponentialEaseOut } from '../utils/easing';
 const NAV_ITEMS = [
   { label: 'Tentang', sectionId: 'about-section' },
   { label: 'Proyek', sectionId: 'project-section' },
-  { label: 'Pengalaman', sectionId: 'experience-section' },
+  { label: 'Preview', sectionId: 'preview-offer' },
+  { label: 'Benefit', sectionId: 'preview-benefits' },
   { label: 'FAQ', sectionId: 'faq-section' },
 ];
 
