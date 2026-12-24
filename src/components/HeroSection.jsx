@@ -227,20 +227,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         className="relative z-10 w-full max-w-[1200px] px-5 sm:px-6 md:px-12 flex flex-col items-center text-center mt-8"
       >
         {/* Iris reveal + entrance wrapper */}
-        <Gsap.div
-          initial={false}
-          animate={isRevealed
-            ? { opacity: 1, y: 0, filter: 'blur(0px)', clipPath: 'circle(150% at 50% 100%)' }
-            : { opacity: 0, y: 14, filter: 'blur(3px)', clipPath: 'circle(0% at 50% 100%)' }
-          }
-          transition={{
-            clipPath: { duration: 1.25, ease: [0.2, 0.95, 0.3, 1] },
-            opacity: { duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] },
-            y: { duration: 1.0, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
-            filter: { duration: 0.8, delay: 0.1 },
-          }}
-          className="w-full flex flex-col items-center"
-        >
+        <div className={`w-full flex flex-col items-center ${isRevealed ? 'hero-content-enter' : ''}`}>
 
         {/* 2. Massive Clear Typography */}
         <div className="flex flex-col items-center justify-center relative w-full mb-4 md:mb-5">
@@ -248,23 +235,13 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           <OrbitingDecoration icon={Code2} delay={0.15} className="left-0 sm:left-2 lg:left-16 top-2" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
           <OrbitingDecoration icon={Terminal} delay={0.45} className="left-6 sm:left-12 lg:left-28 bottom-8 hidden sm:flex" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
 
-          <Gsap.h1
-            initial={{ opacity: 0, y: 28, letterSpacing: '0.22em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '-0.035em' }}
-            transition={{ duration: 0.95, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88]"
-          >
+          <h1 className="hero-headline-enter text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88]">
             DIGITALISASI BISNIS
-          </Gsap.h1>
+          </h1>
 
-          <Gsap.p
-            initial={{ opacity: 0, y: 28, letterSpacing: '0.22em' }}
-            animate={{ opacity: 1, y: 0, letterSpacing: '-0.035em' }}
-            transition={{ duration: 0.95, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88] mt-2 sm:mt-0"
-          >
+          <p className="hero-subheadline-enter text-[clamp(2rem,9vw,9rem)] font-black uppercase tracking-tight text-black leading-[0.88] mt-2 sm:mt-0">
             LEWAT WEBSITE
-          </Gsap.p>
+          </p>
 
           {/* Right Decoration */}
           <OrbitingDecoration icon={Database} delay={0.28} className="right-0 sm:right-2 lg:right-16 top-10" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
@@ -272,12 +249,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         </div>
 
         {/* 3. Service proposition */}
-        <Gsap.div
-          initial={false}
-          animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ delay: 0.38, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center gap-2 mt-4 md:mt-2"
-        >
+        <div className="hero-service-enter flex flex-col items-center gap-2 mt-4 md:mt-2">
           <h2 className="text-[clamp(1.15rem,4.2vw,2.25rem)] font-bold text-black/80 tracking-tight text-center px-4">
             Website profesional, <span className="bg-cyan-400/30 px-2 rounded-md ring-1 ring-cyan-500/20">iklan lebih terarah</span>.
           </h2>
@@ -287,15 +259,10 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           <p className="font-mono text-[10px] md:text-xs uppercase tracking-[0.14em] text-black/40 mt-1">
             Oleh Muhammad Habiburrahman Al-Arif
           </p>
-        </Gsap.div>
+        </div>
 
         {/* 4. CTA Buttons */}
-        <Gsap.div
-          initial={false}
-          animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-          transition={{ delay: 0.5, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-wrap items-center justify-center gap-4 mt-5"
-        >
+        <div className="hero-cta-enter flex flex-wrap items-center justify-center gap-4 mt-5">
           <button
             onClick={() => document.getElementById('project-section')?.scrollIntoView({ behavior: 'smooth' })}
             className="group flex items-center gap-2 bg-black text-white px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-cyan-400 hover:text-black transition-all duration-300 cursor-pointer"
@@ -315,11 +282,11 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           >
             Konsultasi Sekarang <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
-        </Gsap.div>
+        </div>
 
 
 
-        </Gsap.div>
+        </div>
 
       </Gsap.div>
     </header>

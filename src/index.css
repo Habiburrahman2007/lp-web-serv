@@ -241,6 +241,65 @@ html.lenis body {
   }
 }
 
+@keyframes hero-headline-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    letter-spacing: 0.22em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: -0.035em;
+  }
+}
+
+@keyframes hero-subheadline-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    letter-spacing: 0.22em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: -0.035em;
+  }
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-headline-enter {
+  animation: hero-headline-enter 0.95s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity, letter-spacing;
+}
+
+.hero-subheadline-enter {
+  animation: hero-subheadline-enter 0.95s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity, letter-spacing;
+}
+
+.hero-content-enter {
+  animation: hero-fade-up 0.8s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-service-enter {
+  animation: hero-fade-up 0.75s 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-cta-enter {
+  animation: hero-fade-up 0.75s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Marquee infinite scroll - CSS animation for zero JS overhead */
 @keyframes marquee-scroll-left {
   0% {
