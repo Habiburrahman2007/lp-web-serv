@@ -82,10 +82,10 @@ const Navbar = memo(function Navbar() {
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className={`group pointer-events-auto flex items-center gap-3 px-5 py-2.5 rounded-full backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
+          className={`group pointer-events-auto flex items-center gap-2 px-3 py-2 md:px-5 md:py-2.5 rounded-full backdrop-blur-md border transition-all duration-500 cursor-pointer ${isOnDarkSection ? 'bg-black/25 border-white/25 shadow-[0_8px_24px_rgba(0,0,0,0.22)]' : scrolled ? 'bg-white/80 border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]' : 'bg-transparent border-transparent'}`}
         >
 
-          <span className={`text-sm font-black tracking-[0.16em] md:tracking-[0.2em] uppercase transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
+          <span className={`text-[9px] md:text-sm font-black tracking-[0.1em] md:tracking-[0.16em] lg:tracking-[0.2em] uppercase whitespace-nowrap transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
             Spesialis Website
           </span>
         </div>
@@ -97,7 +97,7 @@ const Navbar = memo(function Navbar() {
           type="button"
           onClick={() => scrollTo('consultation-form')}
           aria-label="Isi formulir konsultasi"
-          className={`h-11 px-4 flex items-center gap-2 rounded-full backdrop-blur-md border text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 ${isOnDarkSection ? 'bg-white text-black border-white/25' : 'bg-cyan-400 text-black border-cyan-400'}`}
+          className={`h-10 px-3 flex items-center gap-1.5 rounded-full backdrop-blur-md border text-[10px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-all duration-300 ${isOnDarkSection ? 'bg-white text-black border-white/25' : 'bg-cyan-400 text-black border-cyan-400'}`}
         >
           <MessageCircle size={17} strokeWidth={2.2} />
           <span>Konsultasi</span>

@@ -315,7 +315,7 @@ export default function ProjectGallery({ onOpenProject }) {
         {/* Horizontally scrollable card strip */}
         <div
           ref={mobileScrollRef}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-6 scrollbar-hide [-webkit-overflow-scrolling:touch] [touch-action:pan-x] pb-4"
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-6 scrollbar-hide [-webkit-overflow-scrolling:touch] touch-auto overscroll-x-contain pb-4"
         >
           {projects.map((project, index) => (
             <Gsap.div
@@ -385,16 +385,16 @@ export default function ProjectGallery({ onOpenProject }) {
             className="project-card shrink-0 w-[80vw] snap-center overflow-hidden rounded-lg border border-cyan-400/30 bg-cyan-400/10"
             style={{ aspectRatio: '3/4' }}
           >
-            <div className="h-full flex flex-col justify-between p-6">
+            <div className="h-full flex flex-col justify-between p-5">
               <div>
-                <span className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-cyan-300">
+                <span className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-cyan-300">
                   Belum menemukan yang cocok?
                 </span>
-                <h3 className="mt-5 text-3xl font-black uppercase leading-[1.05] text-white">
-                  Kami Bisa Membuatkan Preview Desain Gratis
+                <h3 className="mt-4 text-[26px] font-black uppercase leading-[1.02] text-white">
+                  Saya Bisa Buatkan Preview Desain Gratis
                 </h3>
-                <p className="mt-4 text-sm leading-6 text-white/65">
-                  Isi formulir dulu dengan kebutuhan website yang Anda bayangkan. Setelah itu, saya akan bantu membuatkan preview desain web yang sesuai secara gratis.
+                <p className="mt-3 text-xs leading-5 text-white/65">
+                  Isi formulir sesuai dengan kebutuhan bisnis Anda. Setelah itu, saya akan bantu buatkan preview desain web secara gratis.
                 </p>
               </div>
               <button
