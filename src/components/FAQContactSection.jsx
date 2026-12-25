@@ -5,15 +5,15 @@ import { Gsap, GsapPresence } from '../utils/gsapAnimate';
 const FAQS = [
   {
     question: 'Berapa biaya jasa pembuatan website?',
-    answer: 'Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di 1,2 jutaan aja',
+    answer: 'Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di 1,2 jutaan aja.',
+  },
+  {
+    question: 'Harga udah include apa aja?',
+    answer: '',
   },
   {
     question: 'Berapa lama proses pembuatan website?',
     answer: 'Proses pengerjaan website membutuhkan waktu sekitar 7–14 hari kerja, tergantung kompleksitas dan kelengkapan materi yang diberikan.',
-  },
-  {
-    question: 'Bagaimana cara mulai menggunakan jasaku?',
-    answer: 'Pilih jenis website yang dibutuhkan dan isi formulir konsultasi. Rangkuman kebutuhanmu akan disiapkan untuk dikirim melalui WhatsApp. Setelah itu, kita bahas kebutuhan, rekomendasi, cakupan pekerjaan, dan penawaran.',
   },
 ];
 
@@ -111,13 +111,22 @@ const FAQContactSection = memo(function FAQContactSection() {
                           transition={{ duration: 0.28 }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-6 pr-8 text-sm md:text-[15px] leading-7 text-white/65">
-                            {index === 1 ? (
-                              <>
-                                Proses pengerjaan website membutuhkan waktu sekitar <strong className="font-semibold text-white">7–14 hari kerja</strong>, tergantung kompleksitas dan kelengkapan materi yang diberikan.
-                              </>
-                            ) : faq.answer}
-                          </p>
+                          <div className="pb-6 pr-8 text-sm md:text-[15px] leading-7 text-white/65">
+                            {index === 0 ? (
+                              <p>
+                                Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di <strong className="font-semibold text-white">1,2 jutaan</strong>.
+                              </p>
+                            ) : index === 1 ? (
+                              <ul className="space-y-2 list-disc pl-5 marker:text-cyan-400">
+                                <li>Gratis domain .com/sesuai request dan hosting selama setahun</li>
+                                <li>Implementasi fitur sesuai kesepakatan.</li>
+                                <li>Bantuan proses publikasi website.</li>
+                                <li>Maintenance dan garansi selama beberapa bulan.</li>
+                              </ul>
+                            ) : (
+                              <p>{faq.answer}</p>
+                            )}
+                          </div>
                         </Gsap.div>
                       )}
                     </GsapPresence>
