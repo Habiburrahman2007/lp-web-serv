@@ -73,7 +73,7 @@ export default function ProjectCaseLayout({
           >
             {project.links?.live && (
               <a href={project.links.live} target="_blank" rel="noreferrer"
-                className="bg-blue text-white px-8 py-3.5 font-bold uppercase text-xs tracking-wider hover:bg-navy hover:text-white transition-all duration-300 rounded-[2px] flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto">
+                className="bg-cyan-400 text-navy px-8 py-3.5 font-bold uppercase text-xs tracking-wider hover:bg-navy hover:text-white transition-all duration-300 rounded-[2px] flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto">
                 <Globe size={16} /> Lihat Langsung
               </a>
             )}

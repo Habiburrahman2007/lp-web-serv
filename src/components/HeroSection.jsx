@@ -211,7 +211,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
               }
               target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="group flex items-center gap-2 bg-blue text-white border-2 border-blue px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-navy hover:border-navy transition-all duration-300"
+            className="group flex items-center gap-2 bg-cyan-400 text-navy border-2 border-cyan-400 px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-navy hover:text-white hover:border-navy transition-all duration-300"
           >
             Konsultasi Sekarang <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>

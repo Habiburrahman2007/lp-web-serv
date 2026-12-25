@@ -1,23 +1,27 @@
 import { memo } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, FileText, PencilRuler, Rocket } from 'lucide-react';
 import { Gsap } from '../utils/gsapAnimate';
 
 const STEPS = [
   {
     title: 'Konsultasi',
     description: 'Diskusikan kebutuhan, tujuan bisnis, dan website yang kamu inginkan.',
+    icon: MessageCircle,
   },
   {
     title: 'Penawaran',
-    description: 'Dapatkan rancangan layanan, estimasi biaya, dan timeline pengerjaan.',
+    description: 'Penyerahan proposal yang berisi rancangan layanan, estimasi biaya, dan timeline pengerjaan.',
+    icon: FileText,
   },
   {
     title: 'Pengerjaan',
-    description: 'Desain dan website dikembangkan sesuai fitur serta identitas bisnismu.',
+    description: 'Desain dan website mulai dikerjakan sesuai scope yang disebutkan di proposal.',
+    icon: PencilRuler,
   },
   {
     title: 'Publikasi',
-    description: 'Website direview, dipublikasikan, dan siap digunakan oleh pelanggan.',
+    description: 'Website direview dulu oleh klien baru kemudian dipublikasikan dan siap digunakan oleh pelanggan.',
+    icon: Rocket,
   },
 ];
 
@@ -33,39 +37,55 @@ const WorkProcessSection = memo(function WorkProcessSection() {
           className="max-w-5xl ml-auto"
         >
           <div className="mb-8 flex items-center gap-4">
-            <span className="w-2 h-2 rounded-full bg-blue shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
             <h2 className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.18em]">
-              Cara Kerja
+              Alur Kerja
             </h2>
             <div className="h-px flex-1 bg-navy/15" />
           </div>
 
-          <div className="border-t border-navy/15">
-          {STEPS.map((step, index) => {
-            return (
-              <div
-                key={step.title}
-                className="group grid grid-cols-[56px_1fr] sm:grid-cols-[72px_1fr] md:grid-cols-[112px_1fr] gap-4 md:gap-8 border-b border-navy/15 py-6 md:py-8"
-              >
-                <span className="font-mono text-xs md:text-sm font-bold tracking-[0.12em] text-navy/35">
-                  0{index + 1}
-                </span>
+          <div className="relative">
+            <div className="absolute bottom-10 left-[27px] top-10 w-px bg-navy/15 sm:left-[35px] md:left-[51px]" />
+            {STEPS.map((step, index) => {
+              const Icon = step.icon;
 
-                <div className="grid sm:grid-cols-[minmax(180px,0.65fr)_1fr_auto] gap-3 sm:gap-6 items-start">
-                  <h3 className="font-display text-xl md:text-2xl font-black uppercase tracking-tight">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm md:text-base leading-6 text-navy/65">
-                    {step.description}
-                  </p>
-                  <ArrowUpRight
-                    className="hidden sm:block h-5 w-5 text-navy/25 transition-colors"
-                    strokeWidth={1.8}
-                  />
-                </div>
-              </div>
-            );
-          })}
+              return (
+                <Gsap.div
+                  key={step.title}
+                  initial={{ opacity: 0, x: 24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.55, delay: index * 0.08 }}
+                  className="relative grid grid-cols-[56px_1fr] gap-3 pb-5 sm:grid-cols-[72px_1fr] sm:gap-5 md:grid-cols-[104px_1fr] md:gap-8 md:pb-6"
+                >
+                  <div className="relative z-10 flex justify-start pt-5">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-off-white bg-cyan-400 text-navy shadow-[0_8px_24px_rgba(56,189,248,0.22)] sm:h-18 sm:w-18 md:h-20 md:w-20">
+                      <Icon className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2} />
+                    </span>
+                  </div>
+
+                  <div className="group min-h-36 border border-navy/15 bg-white px-5 py-5 shadow-[6px_6px_0_rgba(16,28,44,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:shadow-[8px_8px_0_rgba(56,189,248,0.18)] sm:px-6 md:grid md:grid-cols-[76px_1fr_auto] md:items-center md:gap-6 md:px-7 md:py-7">
+                    <span className="font-mono text-[44px] font-black leading-none tracking-tighter text-navy/10 transition-colors duration-300 group-hover:text-cyan-400/60 md:text-[56px]">
+                      0{index + 1}
+                    </span>
+
+                    <div>
+                      <h3 className="font-display text-xl font-black uppercase tracking-tight md:text-2xl">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 max-w-xl text-sm leading-6 text-navy/65 md:text-base">
+                        {step.description}
+                      </p>
+                    </div>
+
+                    <ArrowUpRight
+                      className="hidden h-5 w-5 text-navy/25 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-cyan-400 md:block"
+                      strokeWidth={1.8}
+                    />
+                  </div>
+                </Gsap.div>
+              );
+            })}
           </div>
         </Gsap.div>
       </div>

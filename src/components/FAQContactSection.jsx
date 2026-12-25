@@ -188,7 +188,7 @@ const FAQContactSection = memo(function FAQContactSection() {
 
               <button
                 type="submit"
-                className="group w-full sm:w-auto min-w-[210px] h-12 md:h-14 bg-blue text-white px-6 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.16em] hover:bg-cyan hover:text-navy transition-colors"
+                className="group w-full sm:w-auto min-w-[210px] h-12 md:h-14 bg-cyan-400 text-navy px-6 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.16em] hover:bg-cyan-300 hover:text-navy transition-colors"
               >
                 Kirim Formulir
                 <Send size={16} className="group-hover:translate-x-1 transition-transform" />
