@@ -40,7 +40,7 @@ const AboutSection = memo(function AboutSection() {
         >
           <span className="w-[6px] h-[6px] rounded-full bg-cyan-500 shrink-0" />
           <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-white/75">
-            04 — Siapa Aku?
+            Siapa Aku?
           </span>
           <div className="flex-1 h-px bg-white/[0.12]" />
         </Gsap.div>
@@ -92,6 +92,9 @@ const AboutSection = memo(function AboutSection() {
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
                 Muhammad Habiburrahman Al-Arif
               </h2>
+              <p className="mt-1 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-cyan-400">
+                Partner Digital Bisnis Kamu
+              </p>
               <p className="mt-3 max-w-xl mx-auto lg:mx-0 text-sm md:text-base font-light text-white/65 leading-7">
                 Aku seorang pengembang website yang membantu bisnis membangun identitas digitalnya melalui website profesional.
                 <span className="block">Setiap solusi dirancang sesuai kebutuhan bisnis dan mudah digunakan oleh calon pelanggan.</span>

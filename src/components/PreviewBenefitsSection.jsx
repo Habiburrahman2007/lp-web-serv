@@ -53,7 +53,7 @@ const PreviewBenefitsSection = memo(function PreviewBenefitsSection() {
         <div className="flex justify-center items-center gap-4 mb-12 md:mb-16">
           <div className="w-8 h-[2px] bg-black" />
           <span className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.18em] md:tracking-[0.26em]">
-            05. Benefitnya Apa Aja?
+            Benefitnya Apa Aja?
           </span>
           <div className="w-8 h-[2px] bg-black" />
         </div>
