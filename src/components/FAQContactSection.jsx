@@ -104,7 +104,7 @@ const FAQContactSection = memo(function FAQContactSection() {
                           </p>
                         ) : index === 1 ? (
                           <ul className="space-y-2 list-disc pl-5 marker:text-cyan-400">
-                            <li>Gratis domain .com/sesuai request dan hosting selama setahun</li>
+                            <li>Gratis domain (.com atau pilihan lain) + hosting 1 tahun</li>
                             <li>Implementasi fitur sesuai kesepakatan.</li>
                             <li>Bantuan proses publikasi website.</li>
                             <li>Maintenance dan garansi selama beberapa bulan.</li>
@@ -147,7 +147,7 @@ const FAQContactSection = memo(function FAQContactSection() {
 
               <div>
                 <label htmlFor="business-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-navy/75 mb-2.5">
-                  Bisnsi Kamu di Bidang Apa?
+                  Bisnis Kamu di Bidang Apa?
                 </label>
                 <div className="relative">
                   <select
