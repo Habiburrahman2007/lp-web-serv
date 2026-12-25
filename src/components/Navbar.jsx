@@ -86,7 +86,7 @@ const Navbar = memo(function Navbar() {
         >
 
           <Globe2 size={16} strokeWidth={2.2} className={`shrink-0 md:hidden ${isOnDarkSection ? 'text-white' : 'text-black'}`} />
-          <span className={`text-[10px] md:text-sm font-black tracking-[0.1em] md:tracking-[0.16em] lg:tracking-[0.2em] uppercase whitespace-nowrap transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
+          <span className={`font-display text-[10px] md:text-sm font-black tracking-[0.1em] md:tracking-[0.16em] lg:tracking-[0.2em] uppercase whitespace-nowrap transition-colors duration-300 ${isOnDarkSection ? 'text-white' : 'text-black'}`}>
             Spesialis Website
           </span>
         </div>
@@ -98,7 +98,7 @@ const Navbar = memo(function Navbar() {
           type="button"
           onClick={() => scrollTo('consultation-form')}
           aria-label="Isi formulir konsultasi"
-          className={`h-10 w-[142px] px-3 flex items-center justify-center gap-1.5 rounded-full backdrop-blur-md border text-[10px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-all duration-300 ${isOnDarkSection ? 'bg-white text-navy border-white/25' : 'bg-blue text-white border-blue'}`}
+          className={`font-display h-10 w-[142px] px-3 flex items-center justify-center gap-1.5 rounded-full backdrop-blur-md border text-[10px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-all duration-300 ${isOnDarkSection ? 'bg-white text-navy border-white/25' : 'bg-blue text-white border-blue'}`}
         >
           <MessageCircle size={17} strokeWidth={2.2} />
           <span>Konsultasi</span>
@@ -114,7 +114,7 @@ const Navbar = memo(function Navbar() {
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 onClick={() => scrollTo(item.sectionId)}
-                className={`relative px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] transition-colors ${isOnDarkSection ? 'text-white/60 hover:text-white' : 'text-black/60 hover:text-black'}`}
+                className={`font-display relative px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] transition-colors ${isOnDarkSection ? 'text-white/60 hover:text-white' : 'text-black/60 hover:text-black'}`}
               >
                 <span className="relative z-10">{item.label}</span>
                 {hoveredIndex === index && (
@@ -135,7 +135,7 @@ const Navbar = memo(function Navbar() {
         <Magnetic>
           <button
             onClick={() => scrollTo('consultation-form')}
-            className={`group relative overflow-hidden flex items-center gap-3 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] transition-all duration-500 ${isOnDarkSection ? 'bg-white text-black' : 'bg-black text-white'}`}
+            className={`font-display group relative overflow-hidden flex items-center gap-3 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-[0.12em] md:tracking-[0.16em] hover:shadow-[0_0_30px_rgba(34,211,238,0.3)] transition-all duration-500 ${isOnDarkSection ? 'bg-white text-black' : 'bg-black text-white'}`}
           >
             {/* Core Label */}
             <span className="relative z-10 pl-2">Isi Formulir</span>

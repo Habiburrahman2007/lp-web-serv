@@ -369,7 +369,7 @@ export default function ProjectGallery({ onOpenProject }) {
                     {project.category}
                   </span>
                 </div>
-                <h3 className="text-2xl font-black uppercase text-white tracking-tight leading-[1.05]">
+                <h3 className="font-display text-2xl font-black uppercase text-white tracking-tight leading-[1.05]">
                   {project.title}
                 </h3>
 
@@ -484,7 +484,7 @@ export default function ProjectGallery({ onOpenProject }) {
                         {project.category}
                       </span>
                     </div>
-                    <h3 className="text-4xl lg:text-5xl font-black uppercase text-white tracking-tight leading-[1.1]">{project.title}</h3>
+                    <h3 className="font-display text-4xl lg:text-5xl font-black uppercase text-white tracking-tight leading-[1.1]">{project.title}</h3>
                   </div>
 
                   {/* Floating Action Button */}

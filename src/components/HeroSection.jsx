@@ -169,7 +169,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
             DIGITALISASI BISNIS
           </h1>
 
-          <p className="hero-subheadline-enter text-[clamp(2rem,9vw,7.5rem)] lg:text-[clamp(4.25rem,7vw,7.5rem)] font-black uppercase tracking-tight text-black leading-[0.88] mt-2 sm:mt-0">
+          <p className="hero-subheadline-enter font-display text-[clamp(2rem,9vw,7.5rem)] lg:text-[clamp(4.25rem,7vw,7.5rem)] font-black uppercase tracking-tight text-black leading-[0.88] mt-2 sm:mt-0">
             LEWAT WEBSITE
           </p>
 
