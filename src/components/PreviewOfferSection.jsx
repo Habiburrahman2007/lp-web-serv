@@ -31,7 +31,20 @@ const PreviewOfferSection = memo(function PreviewOfferSection() {
               </span>
             </div>
             <h2 className="text-[clamp(1.8rem,4vw,3.5rem)] font-black uppercase leading-[0.95] tracking-[-0.035em] max-w-5xl">
-              Preview Desain Gratis
+              Preview Desain{' '}
+              <span className="rough-highlight">
+                Gratis
+                <svg
+                  className="rough-highlight__stroke"
+                  viewBox="0 0 190 18"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path d="M4 11.5C48 7.8 114 9.2 184 6.8" />
+                  <path d="M8 13.8C55 10.4 112 13.2 178 10.8" />
+                  <path d="M2 8.2C49 5.7 126 7.1 186 4.8" />
+                </svg>
+              </span>
             </h2>
             <p className="mt-3 max-w-2xl text-sm md:text-base leading-6 md:leading-7 font-medium text-black/70">
               Ceritakan kebutuhan bisnismu. Aku akan buatkan gambaran desain website secara gratis sebelum kamu memutuskan untuk melanjutkan.

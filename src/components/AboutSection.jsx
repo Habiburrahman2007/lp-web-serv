@@ -1,6 +1,19 @@
 import { memo } from 'react';
 import { Gsap } from '../utils/gsapAnimate';
-import { Music2, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+
+const TikTokIcon = ({ size = 17, ...props }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M16.6 5.82A4.78 4.78 0 0 1 15.54 2h-3.09v13.4a2.59 2.59 0 1 1-2.59-2.59c.26 0 .51.04.75.11V10.3a5.7 5.7 0 1 0 4.93 5.64V9.09a7.9 7.9 0 0 0 4.61 1.47V7.5a4.78 4.78 0 0 1-3.55-1.68Z" />
+  </svg>
+);
 
 /* ─────────────────────────────────────────
    Main Component
@@ -78,7 +91,8 @@ const AboutSection = memo(function AboutSection() {
                 Muhammad Habiburrahman Al-Arif
               </h2>
               <p className="mt-3 max-w-xl mx-auto lg:mx-0 text-sm md:text-base font-light text-white/65 leading-7">
-                Aku membantu bisnis memiliki website profesional yang jelas, mudah digunakan, dan siap mendatangkan pelanggan.
+                Aku seorang pengembang website yang membantu bisnis membangun identitas digitalnya melalui website profesional.
+                <span className="block">Setiap solusi dirancang sesuai kebutuhan bisnis dan mudah digunakan oleh calon pelanggan.</span>
               </p>
               <a
                 href="https://www.tiktok.com/@habibdotcom"
@@ -86,7 +100,7 @@ const AboutSection = memo(function AboutSection() {
                 rel="noreferrer"
                 className="mt-6 inline-flex items-center justify-center gap-3 rounded-full bg-cyan-400 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition-colors hover:bg-white"
               >
-                <Music2 size={17} strokeWidth={2.2} />
+                <TikTokIcon size={17} />
                 Lihat TikTok
                 <ArrowUpRight size={16} strokeWidth={2.2} />
               </a>
