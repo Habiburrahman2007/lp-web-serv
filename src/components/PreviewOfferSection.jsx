@@ -14,7 +14,7 @@ const PreviewOfferSection = memo(function PreviewOfferSection() {
   };
 
   return (
-    <aside id="preview-offer" className="w-full bg-cyan-400 text-black overflow-hidden">
+    <aside id="preview-offer" className="w-full bg-cyan-400 text-navy overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12 py-8 md:py-10">
         <Gsap.div
           initial={{ opacity: 0, y: 24 }}

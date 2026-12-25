@@ -78,7 +78,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
     <header
       ref={containerRef}
       id="hero-section"
-      className="min-h-[100svh] w-full relative bg-[#FAF9F6] selection:bg-cyan-300 selection:text-black overflow-hidden flex flex-col items-center justify-center pt-16 pb-16"
+      className="min-h-[100svh] w-full relative bg-off-white selection:bg-cyan-400 selection:text-navy overflow-hidden flex flex-col items-center justify-center pt-16 pb-16"
     >
       {/* ── BACKGROUND ENGINEERING Grid & Dynamic Glow ── */}
       <Gsap.div
@@ -144,10 +144,10 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         />
 
         {/* 4. Radial Vignette to blend gracefully with section edges */}
-        <div className="absolute inset-0 bg-[#FAF9F6] [mask-image:radial-gradient(circle_at_center,transparent_0%,black_100%)] opacity-75" />
+        <div className="absolute inset-0 bg-off-white [mask-image:radial-gradient(circle_at_center,transparent_0%,black_100%)] opacity-75" />
 
         {/* Soft bottom fade */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#FAF9F6] to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-off-white to-transparent pointer-events-none" />
       </Gsap.div>
 
       {/* ── MAIN CONTENT (PERFECTLY CENTERED) ── */}
@@ -211,7 +211,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
               }
               target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="group flex items-center gap-2 bg-transparent text-black border-2 border-black px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-black hover:text-cyan-400 transition-all duration-300"
+            className="group flex items-center gap-2 bg-blue text-white border-2 border-blue px-6 py-3 font-mono text-sm font-bold uppercase tracking-wider hover:bg-navy hover:border-navy transition-all duration-300"
           >
             Konsultasi Sekarang <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>

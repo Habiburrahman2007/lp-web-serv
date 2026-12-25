@@ -6,7 +6,7 @@ import { Gsap } from '../utils/gsapAnimate';
    ───────────────────────────────────────── */
 const AboutSection = memo(function AboutSection() {
   return (
-    <section id="about-section" className="py-20 md:py-28 w-full relative bg-[#0A0A0A] text-white overflow-hidden">
+    <section id="about-section" className="py-20 md:py-28 w-full relative bg-navy text-off-white overflow-hidden">
 
       {/* Ambient background glows */}
       <div className="absolute inset-0 pointer-events-none select-none">

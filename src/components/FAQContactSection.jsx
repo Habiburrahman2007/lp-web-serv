@@ -75,7 +75,7 @@ const FAQContactSection = memo(function FAQContactSection() {
   };
 
   return (
-    <section id="faq-section" className="pt-12 pb-16 md:pt-16 md:pb-20 w-full relative bg-[#0A0A0A] text-white overflow-hidden">
+    <section id="faq-section" className="pt-12 pb-16 md:pt-16 md:pb-20 w-full relative bg-navy text-off-white overflow-hidden">
       <div className="absolute inset-0 pointer-events-none select-none">
         <div className="absolute left-0 top-24 w-[420px] h-[420px] bg-cyan-300/[0.08] rounded-full blur-[110px]" />
       </div>
@@ -151,7 +151,7 @@ const FAQContactSection = memo(function FAQContactSection() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="border border-white/[0.14] bg-[#0A0A0A] rounded-[6px] p-5 sm:p-7 md:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
+            className="border border-white/[0.14] bg-navy rounded-[6px] p-5 sm:p-7 md:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
           >
             <div className="mb-7">
               <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-600 mb-3">
@@ -233,7 +233,7 @@ const FAQContactSection = memo(function FAQContactSection() {
 
               <button
                 type="submit"
-                className="group w-full sm:w-auto min-w-[210px] h-12 md:h-14 bg-cyan-400 text-black px-6 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.16em] hover:bg-white transition-colors"
+                className="group w-full sm:w-auto min-w-[210px] h-12 md:h-14 bg-blue text-white px-6 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.16em] hover:bg-cyan hover:text-navy transition-colors"
               >
                 Kirim Formulir
                 <Send size={16} className="group-hover:translate-x-1 transition-transform" />

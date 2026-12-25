@@ -98,7 +98,7 @@ const Navbar = memo(function Navbar() {
           type="button"
           onClick={() => scrollTo('consultation-form')}
           aria-label="Isi formulir konsultasi"
-          className={`h-10 w-[142px] px-3 flex items-center justify-center gap-1.5 rounded-full backdrop-blur-md border text-[10px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-all duration-300 ${isOnDarkSection ? 'bg-white text-black border-white/25' : 'bg-cyan-400 text-black border-cyan-400'}`}
+          className={`h-10 w-[142px] px-3 flex items-center justify-center gap-1.5 rounded-full backdrop-blur-md border text-[10px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-all duration-300 ${isOnDarkSection ? 'bg-white text-navy border-white/25' : 'bg-blue text-white border-blue'}`}
         >
           <MessageCircle size={17} strokeWidth={2.2} />
           <span>Konsultasi</span>

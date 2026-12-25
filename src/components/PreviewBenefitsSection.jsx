@@ -48,7 +48,7 @@ const PreviewBenefitsSection = memo(function PreviewBenefitsSection() {
   }, [isInView]);
 
   return (
-    <section id="preview-benefits" className="w-full bg-[#FAF9F6] text-black overflow-hidden py-16 md:py-24">
+    <section id="preview-benefits" className="w-full bg-off-white text-navy overflow-hidden py-16 md:py-24">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12">
         <div className="flex justify-center items-center gap-4 mb-12 md:mb-16">
           <div className="w-8 h-[2px] bg-black" />
@@ -72,7 +72,7 @@ const PreviewBenefitsSection = memo(function PreviewBenefitsSection() {
             return (
               <div
                 key={benefit.title}
-                className={`group/cell relative min-h-[220px] md:min-h-[280px] border-r-2 border-b-2 border-black p-5 md:p-7 flex flex-col justify-between overflow-hidden transition-colors duration-500 hover:bg-[#0A0A0A] ${isActive ? '!bg-[#0A0A0A]' : ''}`}
+                className={`group/cell relative min-h-[220px] md:min-h-[280px] border-r-2 border-b-2 border-navy p-5 md:p-7 flex flex-col justify-between overflow-hidden transition-colors duration-500 hover:bg-navy ${isActive ? '!bg-navy' : ''}`}
               >
                 <div className="flex justify-between items-start relative z-10">
                   <span className={`font-mono text-xs md:text-sm font-bold tracking-[0.16em] group-hover/cell:text-cyan-400 transition-colors ${isActive ? '!text-cyan-400' : ''}`}>

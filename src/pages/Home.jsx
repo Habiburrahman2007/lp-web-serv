@@ -47,7 +47,7 @@ export default function Home() {
   }, [navigate, location]);
 
   return (
-    <div className="bg-[#FAF9F6] text-black selection:bg-cyan-400 selection:text-black relative">
+    <div className="bg-off-white text-navy selection:bg-cyan-400 selection:text-navy relative">
       {enableNoiseOverlay && <Suspense fallback={null}><NoiseOverlay /></Suspense>}
 
       <Cursor />

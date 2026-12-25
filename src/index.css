@@ -3,9 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Space Grotesk', Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Inter', Menlo, Monaco, Consolas, monospace;
+  --color-navy: #101C2C;
+  --color-blue: #2563EB;
+  --color-cyan: #38BDF8;
+  --color-off-white: #F8FAFC;
+  --color-slate: #334155;
 }
 
 body {
@@ -115,15 +120,13 @@ body,
 
 /* Custom Text Selection Color */
 ::selection {
-  background-color: #a3e635;
-  /* cyan-400 */
-  color: #000000;
+  background-color: var(--color-cyan);
+  color: var(--color-navy);
 }
 
 ::-moz-selection {
-  background-color: #a3e635;
-  /* cyan-400 */
-  color: #000000;
+  background-color: var(--color-cyan);
+  color: var(--color-navy);
 }
 
 /* Lenis Recommended Styles */

@@ -22,10 +22,10 @@ export default function ProjectCaseLayout({
   mode,
 }) {
   return (
-    <div className={`bg-[#FAF9F6] text-black font-sans selection:bg-cyan-400 selection:text-black overflow-x-hidden ${mode === 'page' ? 'min-h-screen' : 'h-full flex flex-col'}`}>
+    <div className={`bg-off-white text-navy font-sans selection:bg-cyan selection:text-navy overflow-x-hidden ${mode === 'page' ? 'min-h-screen' : 'h-full flex flex-col'}`}>
 
       {/* ── Sticky header ─────────────────────── */}
-      <div className="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-black/5">
+      <div className="sticky top-0 z-40 bg-off-white/90 backdrop-blur-md border-b border-navy/5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 py-5 md:py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="font-mono text-[10px] uppercase font-bold tracking-[0.12em] md:tracking-[0.16em] text-black/40 flex items-center gap-2">
@@ -73,7 +73,7 @@ export default function ProjectCaseLayout({
           >
             {project.links?.live && (
               <a href={project.links.live} target="_blank" rel="noreferrer"
-                className="bg-cyan-400 text-black px-8 py-3.5 font-bold uppercase text-xs tracking-wider hover:bg-black hover:text-white transition-all duration-300 rounded-[2px] flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto">
+                className="bg-blue text-white px-8 py-3.5 font-bold uppercase text-xs tracking-wider hover:bg-navy hover:text-white transition-all duration-300 rounded-[2px] flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto">
                 <Globe size={16} /> Lihat Langsung
               </a>
             )}
