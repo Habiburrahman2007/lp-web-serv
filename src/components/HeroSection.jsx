@@ -1,10 +1,10 @@
 import { memo, useRef, useState, useEffect } from 'react';
 import { Gsap, useGsapReducedMotion, useGsapScroll, useGsapTransform } from '../utils/gsapAnimate';
-import { Terminal, Code2, Database, Cpu, ArrowUpRight, CircleCheck } from 'lucide-react';
+import { LayoutTemplate, Smartphone, Search, MousePointerClick, ArrowUpRight, CircleCheck } from 'lucide-react';
 import { exponentialEaseOut } from '../utils/easing';
 
 // === DECORATIVE ORBITING ELEMENTS (Left & Right) ===
-const OrbitingDecoration = ({ icon: Icon, delay, className, isRevealed, enableAmbientMotion }) => (
+const OrbitingDecoration = ({ icon: Icon, delay, duration = 5.8, className, isRevealed, enableAmbientMotion }) => (
   <Gsap.div
     initial={false}
     animate={
@@ -19,7 +19,7 @@ const OrbitingDecoration = ({ icon: Icon, delay, className, isRevealed, enableAm
     }}
     className={`absolute flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-cyan-500/20 bg-white/60 backdrop-blur-lg shadow-[0_10px_30px_rgba(6,182,212,0.12)] ${className}`}
     style={enableAmbientMotion && isRevealed ? {
-      animation: `hero-float 5.8s ${delay + 0.35}s ease-in-out infinite`,
+      animation: `hero-float ${duration}s ${delay + 0.35}s ease-in-out infinite`,
       willChange: 'transform',
     } : undefined}
   >
@@ -54,7 +54,7 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
     const parallaxMedia = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
     const updateParallax = () => {
       setEnableParallax(parallaxMedia.matches);
-      setEnableAmbientMotion(parallaxMedia.matches);
+      setEnableAmbientMotion(true);
     };
 
     updateParallax();
@@ -162,8 +162,8 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
         {/* 2. Massive Clear Typography */}
         <div className="flex flex-col items-center justify-center relative w-full mb-4 md:mb-5">
           {/* Left Decoration */}
-          <OrbitingDecoration icon={Code2} delay={0.15} className="left-0 sm:left-2 lg:left-16 top-2" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
-          <OrbitingDecoration icon={Terminal} delay={0.45} className="left-6 sm:left-12 lg:left-28 bottom-8 hidden sm:flex" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
+          <OrbitingDecoration icon={LayoutTemplate} delay={0.15} duration={5.4} className="left-0 sm:left-2 lg:left-16 top-2" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
+          <OrbitingDecoration icon={Smartphone} delay={0.45} duration={6.2} className="left-6 sm:left-12 lg:left-28 bottom-8 hidden sm:flex" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
 
           <h1 className="hero-headline-enter text-[clamp(2rem,9vw,7.5rem)] lg:text-[clamp(4.25rem,7vw,7.5rem)] font-black uppercase tracking-tight text-black leading-[0.88]">
             DIGITALISASI BISNIS
@@ -174,8 +174,8 @@ const HeroSection = memo(function HeroSection({ isRevealed = true }) {
           </p>
 
           {/* Right Decoration */}
-          <OrbitingDecoration icon={Database} delay={0.28} className="right-0 sm:right-2 lg:right-16 top-10" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
-          <OrbitingDecoration icon={Cpu} delay={0.58} className="right-6 sm:right-12 lg:right-28 -bottom-2 hidden sm:flex" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
+          <OrbitingDecoration icon={Search} delay={0.28} duration={6.6} className="right-0 sm:right-2 lg:right-16 top-10" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
+          <OrbitingDecoration icon={MousePointerClick} delay={0.58} duration={5.8} className="right-6 sm:right-12 lg:right-28 -bottom-2 hidden sm:flex" isRevealed={isRevealed} enableAmbientMotion={enableAmbientMotion} />
         </div>
 
         {/* 3. Service proposition */}

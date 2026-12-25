@@ -423,7 +423,7 @@ export default function ProjectGallery({ onOpenProject }) {
               <span className="text-cyan-400">Unggulan</span>
             </h2>
             <p className="mt-8 text-neutral-300 max-w-md text-lg leading-7">
-              Contoh website dan sistem yang pernah aku kerjakan untuk berbagai kebutuhan lengkap dengan testimoninya.
+              Contoh website dan sistem yang pernah aku kerjakan untuk berbagai kebutuhan <strong className="font-bold text-neutral-200">lengkap dengan testimoninya</strong>.
             </p>
             <ArrowUpRight className="text-cyan-400 w-24 h-24 mt-8" />
           </Gsap.div>

@@ -16,17 +16,6 @@ const FAQS = [
   },
 ];
 
-const BUSINESS_TYPES = [
-  'UMKM / Bisnis Lokal',
-  'Perusahaan / Corporate',
-  'Jasa Profesional',
-  'Properti / Hospitality',
-  'Toko Online / Retail',
-  'Pendidikan / Kursus',
-  'Travel / Pariwisata',
-  'Lainnya',
-];
-
 const FAQContactSection = memo(function FAQContactSection() {
   const [openFaq, setOpenFaq] = useState(-1);
   const [submitted, setSubmitted] = useState(false);
@@ -149,21 +138,14 @@ const FAQContactSection = memo(function FAQContactSection() {
                 <label htmlFor="business-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-navy/75 mb-2.5">
                   Bisnis Kamu di Bidang Apa?
                 </label>
-                <div className="relative">
-                  <select
-                    id="business-type"
-                    name="businessType"
-                    required
-                    defaultValue=""
-                    className="w-full h-12 md:h-14 appearance-none border border-navy/[0.16] bg-off-white pl-4 pr-12 text-sm text-navy outline-none transition-colors focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
-                  >
-                    <option value="" disabled>Pilih jenis bisnis</option>
-                    {BUSINESS_TYPES.map((item) => (
-                      <option key={item} value={item}>{item}</option>
-                    ))}
-                  </select>
-                  <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy/55" />
-                </div>
+                <input
+                  id="business-type"
+                  name="businessType"
+                  type="text"
+                  required
+                  placeholder="Contoh: UMKM kuliner, toko online, properti"
+                  className="w-full h-12 md:h-14 border border-navy/[0.16] bg-off-white px-4 text-sm text-navy placeholder:text-navy/35 outline-none transition-colors focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
+                />
               </div>
 
               {submitted && (
