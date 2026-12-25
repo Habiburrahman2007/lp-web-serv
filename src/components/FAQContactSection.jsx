@@ -1,6 +1,5 @@
 import { memo, useState } from 'react';
 import { ChevronDown, Send } from 'lucide-react';
-import { Gsap } from '../utils/gsapAnimate';
 
 const FAQS = [
   {
@@ -29,7 +28,7 @@ const BUSINESS_TYPES = [
 ];
 
 const FAQContactSection = memo(function FAQContactSection() {
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(-1);
   const [submitted, setSubmitted] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState('');
 
@@ -71,16 +70,11 @@ const FAQContactSection = memo(function FAQContactSection() {
 
         <div className="grid xl:grid-cols-[0.85fr_1.15fr] gap-10 xl:gap-16 items-start">
           <div>
-            <Gsap.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-[34px] sm:text-[46px] lg:text-[56px] font-black uppercase tracking-[-0.03em] leading-[0.95] text-navy"
-            >
+            <h2 className="text-[34px] sm:text-[46px] lg:text-[56px] font-black uppercase tracking-[-0.03em] leading-[0.95] text-navy">
               Pertanyaan
               <br />
               <span className="text-navy/35">Sebelum Mulai.</span>
-            </Gsap.h2>
+            </h2>
 
             <div className="mt-8 border-t border-navy/[0.12]">
               {FAQS.map((faq, index) => {
@@ -126,12 +120,7 @@ const FAQContactSection = memo(function FAQContactSection() {
             </div>
           </div>
 
-          <Gsap.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="border border-navy/[0.10] bg-white rounded-[6px] p-5 sm:p-7 md:p-8 shadow-[6px_6px_0_rgba(16,28,44,0.08)]"
-          >
+          <div className="border border-navy/[0.10] bg-white rounded-[6px] p-5 sm:p-7 md:p-8 shadow-[6px_6px_0_rgba(16,28,44,0.08)]">
             <div className="mb-7">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-navy">
                 Rencanakan Kebutuhan Digital untuk bisnismu
@@ -194,7 +183,7 @@ const FAQContactSection = memo(function FAQContactSection() {
                 <Send size={16} className="group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
-          </Gsap.div>
+          </div>
         </div>
       </div>
     </section>
