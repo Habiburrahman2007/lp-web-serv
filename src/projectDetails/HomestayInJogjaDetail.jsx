@@ -17,7 +17,7 @@ export const project = {
       alt: "Percakapan klien mengenai kebutuhan bahan dan data untuk pengembangan website",
     },
     {
-      src: "/testimoni/homestay/bukti-tf.webp",
+      src: "/testimoni/homestay/bukti-tf.jpg",
       alt: "Bukti pembayaran klien untuk pengerjaan dan revisi website Homestay in Jogja",
     },
   ],

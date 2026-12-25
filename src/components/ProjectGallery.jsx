@@ -346,7 +346,7 @@ export default function ProjectGallery({ onOpenProject }) {
                     loading={index === 0 ? "eager" : "lazy"}
                     decoding="async"
                     className="h-full w-full object-cover opacity-70 grayscale-[30%]"
-                    style={{ imageRendering: "auto" }}
+                    style={{ imageRendering: "auto", aspectRatio: "3 / 4" }}
                   />
                 </picture>
               </div>

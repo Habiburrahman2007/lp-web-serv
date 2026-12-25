@@ -15,7 +15,8 @@ const useLenis = (disabled) => {
         let cleanup = null;
 
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const shouldUseLenis = !prefersReducedMotion;
+        const isMobileViewport = window.matchMedia('(max-width: 1023px)').matches;
+        const shouldUseLenis = !prefersReducedMotion && !isMobileViewport;
 
         if (!shouldUseLenis) {
             document.documentElement.classList.remove('lenis');

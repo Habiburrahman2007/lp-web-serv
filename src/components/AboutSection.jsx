@@ -65,6 +65,8 @@ const AboutSection = memo(function AboutSection() {
                   <img
                     src="/pp-about.webp"
                     alt="Muhammad Habiburrahman"
+                    width="600"
+                    height="800"
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-top grayscale-[15%] group-hover:grayscale-0 group-hover:scale-[1.04] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
