@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Gsap } from '../utils/gsapAnimate';
+import { Music2, ArrowUpRight } from 'lucide-react';
 
 /* ─────────────────────────────────────────
    Main Component
@@ -31,7 +32,7 @@ const AboutSection = memo(function AboutSection() {
           <div className="flex-1 h-px bg-white/[0.12]" />
         </Gsap.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] gap-10 lg:gap-20 xl:gap-28 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-14 items-center">
 
           {/* ══════════════════════════════
               LEFT COLUMN — Image & Meta
@@ -41,16 +42,11 @@ const AboutSection = memo(function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:sticky lg:top-28"
+            className="flex justify-center lg:justify-start"
           >
-            {/* Profile image with decorative offset border */}
-            <div className="relative">
-              <div className="absolute -top-2 -left-2 w-full h-full border border-cyan-400/20 rounded-[4px] pointer-events-none" />
-
-              <div className="relative aspect-[4/5] w-full rounded-[4px] overflow-hidden border border-white/[0.12] bg-white/[0.03] group">
-                {/* Hover desaturation overlay */}
-                <div className="absolute inset-0 bg-black/[0.12] group-hover:bg-transparent transition-colors duration-700 z-10 mix-blend-multiply pointer-events-none" />
-
+            <div className="relative w-[220px] h-[220px] sm:w-[240px] sm:h-[240px]">
+              <div className="absolute inset-[-8px] rounded-full border border-cyan-400/25" />
+              <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/[0.10] bg-white/[0.03] group">
                 <picture>
                   <source srcSet="/pp-about.webp" type="image/webp" />
                   <img
@@ -58,24 +54,11 @@ const AboutSection = memo(function AboutSection() {
                     alt="Muhammad Habiburrahman"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top grayscale-[25%] group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="w-full h-full object-cover object-top grayscale-[15%] group-hover:grayscale-0 group-hover:scale-[1.04] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   />
                 </picture>
-
-                {/* Name plate at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 px-5 pt-10 pb-4 bg-gradient-to-t from-black/65 via-black/30 to-transparent z-20">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50 mb-0.5">Status</p>
-                  <p className="text-white font-bold text-[15px] tracking-wide leading-snug">Mahasiswa Ilmu Komputer</p>
-                </div>
-
-                {/* Corner brackets */}
-                <span className="absolute top-3.5 left-3.5 w-5 h-px bg-white/65 z-20" />
-                <span className="absolute top-3.5 left-3.5 w-px h-5 bg-white/65 z-20" />
-                <span className="absolute bottom-3.5 right-3.5 w-5 h-px bg-white/65 z-20" />
-                <span className="absolute bottom-3.5 right-3.5 w-px h-5 bg-white/65 z-20" />
               </div>
             </div>
-
           </Gsap.div>
 
           {/* ══════════════════════════════
@@ -83,51 +66,30 @@ const AboutSection = memo(function AboutSection() {
               ══════════════════════════════ */}
           <div className="flex flex-col">
 
-            {/* Headline */}
-            <Gsap.div
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-8 md:mb-10 overflow-hidden w-full"
-            >
-              {/* Main title */}
-              <h2 className="font-display font-bold tracking-[-0.025em] leading-[1.08] text-white w-full text-balance">
-                <span className="block text-2xl min-[400px]:text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
-                  Website untuk Bisnis
-                </span>
-
-                <span className="block text-sm min-[350px]:text-base min-[400px]:text-lg md:text-2xl lg:text-3xl font-medium tracking-[-0.01em] text-white/55 mt-2">
-                  yang Siap Tampil Profesional
-                </span>
-              </h2>
-            </Gsap.div>
-
-            {/* Role subtitle */}
-            <Gsap.div
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.08, duration: 0.65 }}
-              className="flex items-center gap-3 mb-8 md:mb-9"
-            >
-
-              <span className="font-mono text-[9px] min-[400px]:text-[10px] md:text-[10.5px] uppercase tracking-[0.2em] text-cyan-400/75">
-                PEMBUATAN WEBSITE PROFESIONAL
-              </span>
-            </Gsap.div>
-
             {/* Bio */}
             <Gsap.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.14, duration: 0.75, ease: 'easeOut' }}
-              className="space-y-4 text-[14px] min-[400px]:text-[15.5px] font-light text-white/65 leading-[1.8] max-w-full md:max-w-[580px] overflow-hidden break-words"
+              className="text-center lg:text-left"
             >
-              <p>
-                Nama lengkapku adalah <strong className="text-white font-semibold">Muhammad Habiburrahman Al-Arif</strong>. Aku terbiasa membantu bisnis membangun website yang menjelaskan layanan dengan jelas dan memudahkan calon pelanggan mengetahui informasi yang mereka butuhkan hingga akhirnya closing.
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
+                Muhammad Habiburrahman Al-Arif
+              </h2>
+              <p className="mt-3 max-w-xl mx-auto lg:mx-0 text-sm md:text-base font-light text-white/65 leading-7">
+                Aku membantu bisnis memiliki website profesional yang jelas, mudah digunakan, dan siap mendatangkan pelanggan.
               </p>
+              <a
+                href="https://www.tiktok.com/@habibdotcom"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center justify-center gap-3 rounded-full bg-cyan-400 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition-colors hover:bg-white"
+              >
+                <Music2 size={17} strokeWidth={2.2} />
+                Lihat TikTok
+                <ArrowUpRight size={16} strokeWidth={2.2} />
+              </a>
             </Gsap.div>
 
           </div>
