@@ -27,7 +27,7 @@ const PreviewOfferSection = memo(function PreviewOfferSection() {
             <div className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/35 px-3 py-2 mb-4">
               <PenTool size={15} strokeWidth={2} />
               <span className="text-[10px] md:text-xs font-bold uppercase tracking-[0.12em]">
-                Belum nemu website yang cocok? It&apos;s ok, aku bisa bantu buatkan...
+                Belum yakin ingin membuat website? It&apos;s ok, aku bisa bantu buatkan...
               </span>
             </div>
             <h2 className="text-[clamp(1.8rem,4vw,3.5rem)] font-black uppercase leading-[0.95] tracking-[-0.035em] max-w-5xl">

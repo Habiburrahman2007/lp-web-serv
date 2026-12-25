@@ -12,14 +12,6 @@ const FAQS = [
     answer: 'Proses pengerjaan website membutuhkan waktu sekitar 7–14 hari kerja, tergantung kompleksitas dan kelengkapan materi yang diberikan.',
   },
   {
-    question: 'Apakah website bisa disesuaikan dengan kebutuhan bisnis?',
-    answer: 'Tentu. Desain dan fitur dapat disesuaikan dengan identitas brand serta kebutuhan bisnismu.',
-  },
-  {
-    question: 'Apakah website mendapatkan garansi dan maintenance?',
-    answer: 'Ya, tersedia garansi dan dukungan maintenance setelah website selesai dikerjakan. Ruang lingkup, durasi, dan ketentuannya akan dijelaskan sebelum pengerjaan dimulai.',
-  },
-  {
     question: 'Bagaimana cara mulai menggunakan jasaku?',
     answer: 'Pilih jenis website yang dibutuhkan dan isi formulir konsultasi. Rangkuman kebutuhanmu akan disiapkan untuk dikirim melalui WhatsApp. Setelah itu, kita bahas kebutuhan, rekomendasi, cakupan pekerjaan, dan penawaran.',
   },
@@ -36,17 +28,6 @@ const BUSINESS_TYPES = [
   'Lainnya',
 ];
 
-const WEBSITE_TYPES = [
-  'Company Profile',
-  'Landing Page',
-  'Katalog Produk',
-  'Website Toko Online',
-  'Website Portofolio',
-  'Website Reservasi',
-  'Sistem Custom',
-  'Belum tahu, ingin konsultasi dahulu',
-];
-
 const FAQContactSection = memo(function FAQContactSection() {
   const [openFaq, setOpenFaq] = useState(0);
   const [submitted, setSubmitted] = useState(false);
@@ -61,7 +42,6 @@ const FAQContactSection = memo(function FAQContactSection() {
       '',
       `*Nama:* ${String(formData.get('name') || '').trim()}`,
       `*Jenis bisnis:* ${String(formData.get('businessType') || '').trim()}`,
-      `*Jenis website:* ${String(formData.get('websiteType') || '').trim()}`,
       '',
       'Mohon informasi langkah selanjutnya. Terima kasih.',
     ].join('\n');
@@ -154,9 +134,6 @@ const FAQContactSection = memo(function FAQContactSection() {
             className="border border-white/[0.14] bg-navy rounded-[6px] p-5 sm:p-7 md:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
           >
             <div className="mb-7">
-              <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-cyan-600 mb-3">
-                07 - Konsultasi
-              </p>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-white">
                 Rencanakan Kebutuhan Digital untuk bisnismu
               </h2>
@@ -182,7 +159,7 @@ const FAQContactSection = memo(function FAQContactSection() {
 
               <div>
                 <label htmlFor="business-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
-                  Jenis Bisnis
+                  Bisnsi Kamu di Bidang Apa?
                 </label>
                 <div className="relative">
                   <select
@@ -194,27 +171,6 @@ const FAQContactSection = memo(function FAQContactSection() {
                   >
                     <option value="" disabled>Pilih jenis bisnis</option>
                     {BUSINESS_TYPES.map((item) => (
-                      <option key={item} value={item}>{item}</option>
-                    ))}
-                  </select>
-                  <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/55" />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="website-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
-                  Jenis Website
-                </label>
-                <div className="relative">
-                  <select
-                    id="website-type"
-                    name="websiteType"
-                    required
-                    defaultValue=""
-                    className="w-full h-12 md:h-14 appearance-none border border-white/[0.16] bg-neutral-900 pl-4 pr-12 text-sm text-white outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
-                  >
-                    <option value="" disabled>Pilih jenis website</option>
-                    {WEBSITE_TYPES.map((item) => (
                       <option key={item} value={item}>{item}</option>
                     ))}
                   </select>

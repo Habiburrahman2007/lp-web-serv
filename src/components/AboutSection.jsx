@@ -97,7 +97,8 @@ const AboutSection = memo(function AboutSection() {
               </p>
               <p className="mt-3 max-w-xl mx-auto lg:mx-0 text-sm md:text-base font-light text-white/65 leading-7">
                 Aku seorang pengembang website yang membantu bisnis membangun identitas digitalnya melalui website profesional.
-                <span className="block">Setiap solusi dirancang sesuai kebutuhan bisnis dan mudah digunakan oleh calon pelanggan.</span>
+                <span className="block">Setiap bisnis memiliki kebutuhan digital yang berbeda.</span>
+                <span className="block">Karena itu, setiap website aku rancang berdasarkan karakter dan kebutuhan bisnis, bukan sekadar menggunakan template yang sama untuk semua klien.</span>
               </p>
               <a
                 href="https://www.tiktok.com/@habibdotcom"
