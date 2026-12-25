@@ -45,7 +45,7 @@ const AboutSection = memo(function AboutSection() {
           <div className="flex-1 h-px bg-white/[0.12]" />
         </Gsap.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-8 lg:gap-14 items-center">
 
           {/* ══════════════════════════════
               LEFT COLUMN — Image & Meta
@@ -95,7 +95,7 @@ const AboutSection = memo(function AboutSection() {
               <p className="mt-1 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] text-cyan-400">
                 Partner Digital Bisnis Kamu
               </p>
-              <p className="mt-3 max-w-xl mx-auto lg:mx-0 text-sm md:text-base font-light text-white/65 leading-7">
+              <p className="mt-3 w-full max-w-3xl mx-auto lg:mx-0 text-sm md:text-base font-light text-white/65 leading-7">
                 Aku seorang pengembang website yang membantu bisnis membangun identitas digitalnya melalui website profesional.
                 <span className="block">Setiap bisnis memiliki kebutuhan digital yang berbeda.</span>
                 <span className="block">Karena itu, setiap website aku rancang berdasarkan karakter dan kebutuhan bisnis, bukan sekadar menggunakan template yang sama untuk semua klien.</span>

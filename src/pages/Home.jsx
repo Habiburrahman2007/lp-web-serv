@@ -14,6 +14,7 @@ const FAQContactSection = lazy(() => import('../components/FAQContactSection'));
 const Footer = lazy(() => import('../components/Footer'));
 const PreviewOfferSection = lazy(() => import('../components/PreviewOfferSection'));
 const PreviewBenefitsSection = lazy(() => import('../components/PreviewBenefitsSection'));
+const WorkProcessSection = lazy(() => import('../components/WorkProcessSection'));
 
 export default function Home() {
   const navigate = useNavigate();
@@ -64,6 +65,7 @@ export default function Home() {
       <Suspense fallback={null}><PreviewOfferSection /></Suspense>
       <Suspense fallback={null}><AboutSection /></Suspense>
       <Suspense fallback={null}><PreviewBenefitsSection /></Suspense>
+      <Suspense fallback={null}><WorkProcessSection /></Suspense>
       <Suspense fallback={null}><FAQContactSection /></Suspense>
       <Suspense fallback={null}><Footer /></Suspense>
     </div>

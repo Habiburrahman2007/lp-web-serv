@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
 import { ChevronDown, Send } from 'lucide-react';
-import { Gsap, GsapPresence } from '../utils/gsapAnimate';
+import { Gsap } from '../utils/gsapAnimate';
 
 const FAQS = [
   {
@@ -102,34 +102,24 @@ const FAQContactSection = memo(function FAQContactSection() {
                       />
                     </button>
 
-                    <GsapPresence>
-                      {isOpen && (
-                        <Gsap.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pb-6 pr-8 text-sm md:text-[15px] leading-7 text-white/65">
-                            {index === 0 ? (
-                              <p>
-                                Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di <strong className="font-semibold text-white">1,2 jutaan</strong>.
-                              </p>
-                            ) : index === 1 ? (
-                              <ul className="space-y-2 list-disc pl-5 marker:text-cyan-400">
-                                <li>Gratis domain .com/sesuai request dan hosting selama setahun</li>
-                                <li>Implementasi fitur sesuai kesepakatan.</li>
-                                <li>Bantuan proses publikasi website.</li>
-                                <li>Maintenance dan garansi selama beberapa bulan.</li>
-                              </ul>
-                            ) : (
-                              <p>{faq.answer}</p>
-                            )}
-                          </div>
-                        </Gsap.div>
-                      )}
-                    </GsapPresence>
+                    {isOpen && (
+                      <div className="pb-6 pr-8 text-sm md:text-[15px] leading-7 text-white/65">
+                        {index === 0 ? (
+                          <p>
+                            Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di <strong className="font-semibold text-white">1,2 jutaan</strong>.
+                          </p>
+                        ) : index === 1 ? (
+                          <ul className="space-y-2 list-disc pl-5 marker:text-cyan-400">
+                            <li>Gratis domain .com/sesuai request dan hosting selama setahun</li>
+                            <li>Implementasi fitur sesuai kesepakatan.</li>
+                            <li>Bantuan proses publikasi website.</li>
+                            <li>Maintenance dan garansi selama beberapa bulan.</li>
+                          </ul>
+                        ) : (
+                          <p>{faq.answer}</p>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}
