@@ -27,25 +27,25 @@ const STEPS = [
 
 const WorkProcessSection = memo(function WorkProcessSection() {
   return (
-    <section id="work-process" className="w-full bg-off-white text-navy py-16 md:py-24 overflow-hidden">
+    <section id="work-process" className="w-full bg-navy text-white py-16 md:py-24 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12">
         <Gsap.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7 }}
-          className="max-w-5xl ml-auto"
+          className="mx-auto max-w-5xl"
         >
           <div className="mb-8 flex items-center gap-4">
             <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
-            <h2 className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.18em]">
+            <h2 className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-[0.18em] text-white/75">
               Alur Kerja
             </h2>
-            <div className="h-px flex-1 bg-navy/15" />
+            <div className="h-px flex-1 bg-white/15" />
           </div>
 
           <div className="relative">
-            <div className="absolute bottom-10 left-[27px] top-10 w-px bg-navy/15 sm:left-[35px] md:left-[51px]" />
+            <div className="absolute bottom-10 left-[27px] top-10 w-px bg-white/15 sm:left-[35px] md:left-[51px]" />
             {STEPS.map((step, index) => {
               const Icon = step.icon;
 
@@ -59,13 +59,13 @@ const WorkProcessSection = memo(function WorkProcessSection() {
                   className="relative grid grid-cols-[56px_1fr] gap-3 pb-5 sm:grid-cols-[72px_1fr] sm:gap-5 md:grid-cols-[104px_1fr] md:gap-8 md:pb-6"
                 >
                   <div className="relative z-10 flex justify-start pt-5">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-off-white bg-cyan-400 text-navy shadow-[0_8px_24px_rgba(56,189,248,0.22)] sm:h-18 sm:w-18 md:h-20 md:w-20">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-navy bg-cyan-400 text-navy shadow-[0_8px_24px_rgba(56,189,248,0.22)] sm:h-18 sm:w-18 md:h-20 md:w-20">
                       <Icon className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2} />
                     </span>
                   </div>
 
-                  <div className="group min-h-36 border border-navy/15 bg-white px-5 py-5 shadow-[6px_6px_0_rgba(16,28,44,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:shadow-[8px_8px_0_rgba(56,189,248,0.18)] sm:px-6 md:grid md:grid-cols-[76px_1fr_auto] md:items-center md:gap-6 md:px-7 md:py-7">
-                    <span className="font-mono text-[44px] font-black leading-none tracking-tighter text-navy/10 transition-colors duration-300 group-hover:text-cyan-400/60 md:text-[56px]">
+                  <div className="group min-h-36 border border-white/15 bg-white/[0.04] px-5 py-5 shadow-[6px_6px_0_rgba(56,189,248,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:bg-white/[0.07] hover:shadow-[8px_8px_0_rgba(56,189,248,0.18)] sm:px-6 md:grid md:grid-cols-[76px_1fr_auto] md:items-center md:gap-6 md:px-7 md:py-7">
+                    <span className="font-mono text-[44px] font-black leading-none tracking-tighter text-white/10 transition-colors duration-300 group-hover:text-cyan-400/60 md:text-[56px]">
                       0{index + 1}
                     </span>
 
@@ -73,13 +73,13 @@ const WorkProcessSection = memo(function WorkProcessSection() {
                       <h3 className="font-display text-xl font-black uppercase tracking-tight md:text-2xl">
                         {step.title}
                       </h3>
-                      <p className="mt-2 max-w-xl text-sm leading-6 text-navy/65 md:text-base">
+                      <p className="mt-2 max-w-xl text-sm leading-6 text-white/65 md:text-base">
                         {step.description}
                       </p>
                     </div>
 
                     <ArrowUpRight
-                      className="hidden h-5 w-5 text-navy/25 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-cyan-400 md:block"
+                      className="hidden h-5 w-5 text-white/25 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-cyan-400 md:block"
                       strokeWidth={1.8}
                     />
                   </div>

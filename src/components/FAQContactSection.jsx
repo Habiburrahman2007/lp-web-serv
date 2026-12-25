@@ -55,7 +55,7 @@ const FAQContactSection = memo(function FAQContactSection() {
   };
 
   return (
-    <section id="faq-section" className="pt-12 pb-16 md:pt-16 md:pb-20 w-full relative bg-navy text-off-white overflow-hidden">
+    <section id="faq-section" className="pt-12 pb-16 md:pt-16 md:pb-20 w-full relative bg-off-white text-navy overflow-hidden">
       <div className="absolute inset-0 pointer-events-none select-none">
         <div className="absolute left-0 top-24 w-[420px] h-[420px] bg-cyan-300/[0.08] rounded-full blur-[110px]" />
       </div>
@@ -63,10 +63,10 @@ const FAQContactSection = memo(function FAQContactSection() {
       <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12 relative z-10">
         <div className="flex items-center gap-3 mb-14 md:mb-16">
           <span className="w-[6px] h-[6px] rounded-full bg-cyan-500 shrink-0" />
-          <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-white/75">
+          <span className="font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.24em] text-navy/70">
             FAQ & Konsultasi
           </span>
-          <div className="flex-1 h-px bg-white/[0.12]" />
+          <div className="flex-1 h-px bg-navy/[0.12]" />
         </div>
 
         <div className="grid xl:grid-cols-[0.85fr_1.15fr] gap-10 xl:gap-16 items-start">
@@ -75,38 +75,38 @@ const FAQContactSection = memo(function FAQContactSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[34px] sm:text-[46px] lg:text-[56px] font-black uppercase tracking-[-0.03em] leading-[0.95] text-white"
+              className="text-[34px] sm:text-[46px] lg:text-[56px] font-black uppercase tracking-[-0.03em] leading-[0.95] text-navy"
             >
               Pertanyaan
               <br />
-              <span className="text-white/35">Sebelum Mulai.</span>
+              <span className="text-navy/35">Sebelum Mulai.</span>
             </Gsap.h2>
 
-            <div className="mt-8 border-t border-white/[0.12]">
+            <div className="mt-8 border-t border-navy/[0.12]">
               {FAQS.map((faq, index) => {
                 const isOpen = openFaq === index;
                 return (
-                  <div key={faq.question} className="border-b border-white/[0.12]">
+                  <div key={faq.question} className="border-b border-navy/[0.12]">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : index)}
                       aria-expanded={isOpen}
                       className="w-full py-5 md:py-6 flex items-center justify-between gap-5 text-left"
                     >
-                      <span className="font-bold text-[15px] md:text-[17px] text-white">
+                      <span className="font-bold text-[15px] md:text-[17px] text-navy">
                         {faq.question}
                       </span>
                       <ChevronDown
                         size={18}
-                        className={`shrink-0 text-white/45 transition-transform duration-300 ${isOpen ? 'rotate-180 text-cyan-400' : ''}`}
+                        className={`shrink-0 text-navy/45 transition-transform duration-300 ${isOpen ? 'rotate-180 text-cyan-600' : ''}`}
                       />
                     </button>
 
                     {isOpen && (
-                      <div className="pb-6 pr-8 text-sm md:text-[15px] leading-7 text-white/65">
+                      <div className="pb-6 pr-8 text-sm md:text-[15px] leading-7 text-navy/65">
                         {index === 0 ? (
                           <p>
-                            Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di <strong className="font-semibold text-white">1,2 jutaan</strong>.
+                            Biaya pembuatan website menyesuaikan jenis, desain, dan fitur yang dibutuhkan. Umumnya harganya start di <strong className="font-semibold text-navy">1,2 jutaan</strong>.
                           </p>
                         ) : index === 1 ? (
                           <ul className="space-y-2 list-disc pl-5 marker:text-cyan-400">
@@ -130,20 +130,20 @@ const FAQContactSection = memo(function FAQContactSection() {
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="border border-white/[0.14] bg-navy rounded-[6px] p-5 sm:p-7 md:p-8 shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
+            className="border border-navy/[0.10] bg-white rounded-[6px] p-5 sm:p-7 md:p-8 shadow-[6px_6px_0_rgba(16,28,44,0.08)]"
           >
             <div className="mb-7">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tight text-navy">
                 Rencanakan Kebutuhan Digital untuk bisnismu
               </h2>
-              <p className="mt-3 text-sm leading-6 text-white/60">
+              <p className="mt-3 text-sm leading-6 text-navy/60">
                 Isi detail singkat agar aku dapat memahami kebutuhan bisnismu.
               </p>
             </div>
 
             <form id="consultation-form" onSubmit={handleSubmit} className="scroll-mt-24 space-y-7">
               <div>
-                <label htmlFor="consultation-name" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
+                <label htmlFor="consultation-name" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-navy/75 mb-2.5">
                   Nama
                 </label>
                 <input
@@ -152,12 +152,12 @@ const FAQContactSection = memo(function FAQContactSection() {
                   type="text"
                   required
                   placeholder="Masukkan nama kamu"
-                  className="w-full h-12 md:h-14 border border-white/[0.16] bg-neutral-900 px-4 text-sm text-white placeholder:text-white/35 outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                  className="w-full h-12 md:h-14 border border-navy/[0.16] bg-off-white px-4 text-sm text-navy placeholder:text-navy/35 outline-none transition-colors focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
                 />
               </div>
 
               <div>
-                <label htmlFor="business-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-white/75 mb-2.5">
+                <label htmlFor="business-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-navy/75 mb-2.5">
                   Bisnsi Kamu di Bidang Apa?
                 </label>
                 <div className="relative">
@@ -166,19 +166,19 @@ const FAQContactSection = memo(function FAQContactSection() {
                     name="businessType"
                     required
                     defaultValue=""
-                    className="w-full h-12 md:h-14 appearance-none border border-white/[0.16] bg-neutral-900 pl-4 pr-12 text-sm text-white outline-none transition-colors focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                    className="w-full h-12 md:h-14 appearance-none border border-navy/[0.16] bg-off-white pl-4 pr-12 text-sm text-navy outline-none transition-colors focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
                   >
                     <option value="" disabled>Pilih jenis bisnis</option>
                     {BUSINESS_TYPES.map((item) => (
                       <option key={item} value={item}>{item}</option>
                     ))}
                   </select>
-                  <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-white/55" />
+                  <ChevronDown size={18} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-navy/55" />
                 </div>
               </div>
 
               {submitted && (
-                <p role="status" className="border border-cyan-400/40 bg-cyan-400/10 px-4 py-3 text-sm leading-6 text-white/80">
+                <p role="status" className="border border-cyan-400/60 bg-cyan-400/10 px-4 py-3 text-sm leading-6 text-navy/80">
                   Formulir siap. Jika belum berlanjut otomatis,{' '}
                   <a href={whatsappUrl} target="_blank" rel="noreferrer" className="font-bold text-cyan-300 underline underline-offset-2">
                     lanjutkan konsultasi
