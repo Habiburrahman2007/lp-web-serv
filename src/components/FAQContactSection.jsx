@@ -18,27 +18,35 @@ const FAQS = [
 
 const FAQContactSection = memo(function FAQContactSection() {
   const [openFaq, setOpenFaq] = useState(-1);
-  const [submitted, setSubmitted] = useState(false);
-  const [whatsappUrl, setWhatsappUrl] = useState('');
+  const [submissionStatus, setSubmissionStatus] = useState('idle');
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const recipientNumber = '6289607045476';
-    const message = [
-      'Halo, aku ingin konsultasi layanan digital.',
-      '',
-      `*Nama:* ${String(formData.get('name') || '').trim()}`,
-      `*Jenis bisnis:* ${String(formData.get('businessType') || '').trim()}`,
-      '',
-      'Mohon informasi langkah selanjutnya. Terima kasih.',
-    ].join('\n');
-    const nextWhatsappUrl = `https://wa.me/${recipientNumber}?text=${encodeURIComponent(message)}`;
-    setWhatsappUrl(nextWhatsappUrl);
-    setSubmitted(true);
-    const whatsappWindow = window.open(nextWhatsappUrl, '_blank', 'noopener,noreferrer');
-    if (!whatsappWindow) {
-      window.location.assign(nextWhatsappUrl);
+    const form = event.currentTarget;
+    setSubmissionStatus('sending');
+
+    try {
+      const response = await fetch('/api/consultation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: String(formData.get('name') || '').trim(),
+          whatsapp: String(formData.get('whatsapp') || '').trim(),
+          businessType: String(formData.get('businessType') || '').trim(),
+        }),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Gagal mengirim formulir.');
+      }
+
+      form.reset();
+      setSubmissionStatus('success');
+    } catch (error) {
+      console.error('Gagal mengirim formulir konsultasi:', error);
+      setSubmissionStatus('error');
     }
   };
 
@@ -135,6 +143,22 @@ const FAQContactSection = memo(function FAQContactSection() {
               </div>
 
               <div>
+                <label htmlFor="consultation-whatsapp" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-navy/75 mb-2.5">
+                  Nomor WhatsApp
+                </label>
+                <input
+                  id="consultation-whatsapp"
+                  name="whatsapp"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  placeholder="Contoh: 081234567890"
+                  className="w-full h-12 md:h-14 border border-navy/[0.16] bg-off-white px-4 text-sm text-navy placeholder:text-navy/35 outline-none transition-colors focus:border-cyan-600 focus:ring-2 focus:ring-cyan-400/20"
+                />
+              </div>
+
+              <div>
                 <label htmlFor="business-type" className="block text-xs md:text-sm font-bold uppercase tracking-[0.12em] text-navy/75 mb-2.5">
                   Bisnis Kamu di Bidang Apa?
                 </label>
@@ -148,20 +172,27 @@ const FAQContactSection = memo(function FAQContactSection() {
                 />
               </div>
 
-              {submitted && (
-                <p role="status" className="border border-cyan-400/60 bg-cyan-400/10 px-4 py-3 text-sm leading-6 text-navy/80">
-                  Formulir siap. Jika belum berlanjut otomatis,{' '}
-                  <a href={whatsappUrl} target="_blank" rel="noreferrer" className="font-bold text-cyan-300 underline underline-offset-2">
-                    lanjutkan konsultasi
-                  </a>.
+              {submissionStatus !== 'idle' && (
+                <p
+                  role={submissionStatus === 'error' ? 'alert' : 'status'}
+                  className={`border px-4 py-3 text-sm leading-6 ${
+                    submissionStatus === 'error'
+                      ? 'border-red-400/60 bg-red-400/10 text-red-800'
+                      : 'border-cyan-400/60 bg-cyan-400/10 text-navy/80'
+                  }`}
+                >
+                  {submissionStatus === 'sending' && 'Mengirim formulir...'}
+                  {submissionStatus === 'success' && 'Terima kasih! Data konsultasi berhasil dikirim.'}
+                  {submissionStatus === 'error' && 'Formulir gagal dikirim. Silakan coba lagi beberapa saat.'}
                 </p>
               )}
 
               <button
                 type="submit"
+                disabled={submissionStatus === 'sending'}
                 className="group w-full sm:w-auto min-w-[210px] h-12 md:h-14 bg-cyan-400 text-navy px-6 flex items-center justify-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.16em] hover:bg-cyan-300 hover:text-navy transition-colors"
               >
-                Kirim Formulir
+                {submissionStatus === 'sending' ? 'Mengirim...' : 'Kirim Formulir'}
                 <Send size={16} className="group-hover:translate-x-1 transition-transform" />
               </button>
             </form>
